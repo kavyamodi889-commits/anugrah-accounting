@@ -1,15 +1,21 @@
-FROM php:8.1-apache
+# Stage 1: Build React frontend
+FROM node:20-alpine AS client-build
+WORKDIR /app/client
+COPY client/package*.json ./
+RUN npm ci
+COPY client/ ./
+RUN npm run build
 
-# Install MySQL extension
-RUN docker-php-ext-install mysqli pdo pdo_mysql
+# Stage 2: Run Node.js Express server
+FROM node:20-alpine
+WORKDIR /app
+ENV NODE_ENV=production
 
-# Enable Apache mod_rewrite
-RUN a2enmod rewrite
+COPY server/package*.json ./server/
+RUN npm --prefix server ci --omit=dev
 
-# Set Apache DocumentRoot
-COPY . /var/www/html/
+COPY server/ ./server/
+COPY --from=client-build /app/client/dist ./client/dist
 
-# Set ownership
-RUN chown -R www-data:www-data /var/www/html
-
-EXPOSE 80
+EXPOSE 5000
+CMD ["node", "server/server.js"]
