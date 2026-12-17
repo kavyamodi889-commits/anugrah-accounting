@@ -1,4 +1,4 @@
-# Stage 1: Build React frontend
+# Stage 1: Build React TypeScript frontend
 FROM node:20-alpine AS client-build
 WORKDIR /app/client
 COPY client/package*.json ./
@@ -6,16 +6,21 @@ RUN npm ci
 COPY client/ ./
 RUN npm run build
 
-# Stage 2: Run Node.js Express server
+# Stage 2: Build & Run Node.js TypeScript + Prisma backend
 FROM node:20-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 
 COPY server/package*.json ./server/
-RUN npm --prefix server ci --omit=dev
+COPY server/prisma ./server/prisma/
+RUN npm --prefix server ci
+RUN npm --prefix server run prisma:generate
 
 COPY server/ ./server/
+RUN npm --prefix server run build
+RUN npm --prefix server prune --omit=dev
+
 COPY --from=client-build /app/client/dist ./client/dist
 
 EXPOSE 5000
-CMD ["node", "server/server.js"]
+CMD ["sh", "-c", "npx --prefix server prisma migrate deploy && node server/dist/server.js"]

@@ -1,0 +1,39 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Anugrah Accounting Service API",
+    "version": "3.0.0",
+    "description": "REST API for Anugrah Accounting Service (Auth with Email OTP, Services, Enquiries, Private Documents, Consultations, Admin Control Center)."
+  },
+  "servers": [{ "url": "/api" }],
+  "paths": {
+    "/health": { "get": { "summary": "API health check", "responses": { "200": { "description": "OK" } } } },
+    "/auth/register": { "post": { "summary": "Register customer & send 6-digit email OTP", "responses": { "201": { "description": "OTP sent" }, "409": { "description": "Email exists" } } } },
+    "/auth/verify-email": { "post": { "summary": "Verify email OTP and activate account", "responses": { "200": { "description": "Verified & session created" } } } },
+    "/auth/resend-otp": { "post": { "summary": "Resend OTP with cooldown", "responses": { "200": { "description": "OTP resent" }, "429": { "description": "Cooldown active" } } } },
+    "/auth/login": { "post": { "summary": "Sign in with email & password", "responses": { "200": { "description": "Authenticated" } } } },
+    "/auth/logout": { "post": { "summary": "Revoke session & clear cookie", "responses": { "200": { "description": "Logged out" } } } },
+    "/auth/forgot-password": { "post": { "summary": "Request password reset OTP", "responses": { "200": { "description": "OTP sent" } } } },
+    "/auth/reset-password": { "post": { "summary": "Verify OTP & reset password", "responses": { "200": { "description": "Password updated" } } } },
+    "/auth/me": { "get": { "summary": "Get current authenticated user", "responses": { "200": { "description": "User profile" } } } },
+    "/public/services": { "get": { "summary": "List active accounting services", "responses": { "200": { "description": "Services list" } } } },
+    "/public/contact": { "post": { "summary": "Submit public contact enquiry", "responses": { "201": { "description": "Submitted" } } } },
+    "/public/feedback": { "get": { "summary": "List published testimonials", "responses": { "200": { "description": "Testimonials" } } } },
+    "/enquiries": {
+      "get": { "summary": "List customer or all enquiries", "responses": { "200": { "description": "Enquiries" } } },
+      "post": { "summary": "Create new service enquiry", "responses": { "201": { "description": "Created" } } }
+    },
+    "/documents": {
+      "get": { "summary": "List authorized documents", "responses": { "200": { "description": "Documents" } } },
+      "post": { "summary": "Upload private document", "responses": { "201": { "description": "Uploaded" } } }
+    },
+    "/documents/{id}/download": { "get": { "summary": "Authorized private document download", "responses": { "200": { "description": "File stream" } } } },
+    "/consultations": {
+      "get": { "summary": "List consultations", "responses": { "200": { "description": "Consultations" } } },
+      "post": { "summary": "Book consultation with slot conflict check", "responses": { "201": { "description": "Requested" }, "409": { "description": "Slot conflict" } } }
+    },
+    "/admin/dashboard": { "get": { "summary": "Admin metrics & status breakdown", "responses": { "200": { "description": "Metrics" } } } },
+    "/admin/audit-logs": { "get": { "summary": "View audit logs", "responses": { "200": { "description": "Audit logs" } } } },
+    "/admin/email-logs": { "get": { "summary": "View email delivery logs", "responses": { "200": { "description": "Email logs" } } } }
+  }
+}

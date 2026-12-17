@@ -24,6 +24,7 @@ export async function apiRequest(path, options = {}) {
 
   const res = await fetch(`/api${path}`, {
     ...options,
+    credentials: 'include',
     headers,
     body: isFormData
       ? options.body
@@ -39,7 +40,9 @@ export async function apiRequest(path, options = {}) {
 
   if (!res.ok) {
     const errMsg = typeof data === 'object' && data?.error ? data.error : 'Request failed';
-    throw new Error(errMsg);
+    const err = new Error(errMsg);
+    err.code = typeof data === 'object' ? data?.code : undefined;
+    throw err;
   }
 
   return data;

@@ -1,78 +1,90 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 
 import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import FaqPage from './pages/FaqPage';
+import { PrivacyPolicyPage, TermsPage, RefundPolicyPage } from './pages/LegalPages';
 import LoginPage from './pages/LoginPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
-import UserDashboard from './pages/UserDashboard';
 
-import AccountingServiceForm from './pages/services/AccountingServiceForm';
-import IncomeTaxForm from './pages/services/IncomeTaxForm';
-import GstRegistrationForm from './pages/services/GstRegistrationForm';
-import GstReturnsForm from './pages/services/GstReturnsForm';
-import FssaiLicenceForm from './pages/services/FssaiLicenceForm';
-import MsmeRegistrationForm from './pages/services/MsmeRegistrationForm';
-import CmaDataForm from './pages/services/CmaDataForm';
-import TaxPlanningForm from './pages/services/TaxPlanningForm';
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
+const UserDashboard = lazy(() => import('./pages/UserDashboard'));
 
-import AdminLoginPage from './pages/admin/AdminLoginPage';
-import AdminDashboard from './pages/admin/AdminDashboard';
-import AdminUsers from './pages/admin/AdminUsers';
-import AdminServicePage from './pages/admin/AdminServicePage';
-import AdminDocuments from './pages/admin/AdminDocuments';
-import AdminMessages from './pages/admin/AdminMessages';
-import AdminFeedback from './pages/admin/AdminFeedback';
-import AdminNotifications from './pages/admin/AdminNotifications';
-import AdminSettings from './pages/admin/AdminSettings';
+const AccountingServiceForm = lazy(() => import('./pages/services/AccountingServiceForm'));
+const IncomeTaxForm = lazy(() => import('./pages/services/IncomeTaxForm'));
+const GstRegistrationForm = lazy(() => import('./pages/services/GstRegistrationForm'));
+const GstReturnsForm = lazy(() => import('./pages/services/GstReturnsForm'));
+const FssaiLicenceForm = lazy(() => import('./pages/services/FssaiLicenceForm'));
+const MsmeRegistrationForm = lazy(() => import('./pages/services/MsmeRegistrationForm'));
+const CmaDataForm = lazy(() => import('./pages/services/CmaDataForm'));
+const TaxPlanningForm = lazy(() => import('./pages/services/TaxPlanningForm'));
+
+const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage'));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const AdminEnquiries = lazy(() => import('./pages/admin/AdminEnquiries'));
+const AdminConsultations = lazy(() => import('./pages/admin/AdminConsultations'));
+const AdminCustomers = lazy(() => import('./pages/admin/AdminCustomers'));
+const AdminDocuments = lazy(() => import('./pages/admin/AdminDocuments'));
+const AdminCmsAndLogs = lazy(() => import('./pages/admin/AdminCmsAndLogs'));
+
+function PageLoader() {
+  return (
+    <div className="min-h-screen bg-ivory flex items-center justify-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-gold border-t-transparent" />
+    </div>
+  );
+}
 
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/faq" element={<FaqPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/refund-policy" element={<RefundPolicyPage />} />
+            <Route path="/services/info/:slug" element={<ServiceDetailPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute role="user">
-                <UserDashboard />
-              </ProtectedRoute>
-            }
-          />
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute role="user">
+                  <UserDashboard />
+                </ProtectedRoute>
+              }
+            />
 
-          <Route path="/services/accounting" element={<ProtectedRoute><AccountingServiceForm /></ProtectedRoute>} />
-          <Route path="/services/income-tax" element={<ProtectedRoute><IncomeTaxForm /></ProtectedRoute>} />
-          <Route path="/services/gst-registration" element={<ProtectedRoute><GstRegistrationForm /></ProtectedRoute>} />
-          <Route path="/services/gst-returns" element={<ProtectedRoute><GstReturnsForm /></ProtectedRoute>} />
-          <Route path="/services/fssai" element={<ProtectedRoute><FssaiLicenceForm /></ProtectedRoute>} />
-          <Route path="/services/msme" element={<ProtectedRoute><MsmeRegistrationForm /></ProtectedRoute>} />
-          <Route path="/services/cma" element={<ProtectedRoute><CmaDataForm /></ProtectedRoute>} />
-          <Route path="/services/tax-planning" element={<ProtectedRoute><TaxPlanningForm /></ProtectedRoute>} />
+            <Route path="/services/accounting" element={<ProtectedRoute><AccountingServiceForm /></ProtectedRoute>} />
+            <Route path="/services/income-tax" element={<ProtectedRoute><IncomeTaxForm /></ProtectedRoute>} />
+            <Route path="/services/gst-registration" element={<ProtectedRoute><GstRegistrationForm /></ProtectedRoute>} />
+            <Route path="/services/gst-returns" element={<ProtectedRoute><GstReturnsForm /></ProtectedRoute>} />
+            <Route path="/services/fssai" element={<ProtectedRoute><FssaiLicenceForm /></ProtectedRoute>} />
+            <Route path="/services/msme" element={<ProtectedRoute><MsmeRegistrationForm /></ProtectedRoute>} />
+            <Route path="/services/cma" element={<ProtectedRoute><CmaDataForm /></ProtectedRoute>} />
+            <Route path="/services/tax-planning" element={<ProtectedRoute><TaxPlanningForm /></ProtectedRoute>} />
 
-          <Route path="/admin/login" element={<AdminLoginPage />} />
-          <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
-          <Route path="/admin/users" element={<ProtectedRoute role="admin"><AdminUsers /></ProtectedRoute>} />
-          <Route path="/admin/accounting" element={<ProtectedRoute role="admin"><AdminServicePage serviceType="accounting" /></ProtectedRoute>} />
-          <Route path="/admin/income-tax" element={<ProtectedRoute role="admin"><AdminServicePage serviceType="income-tax" /></ProtectedRoute>} />
-          <Route path="/admin/gst-registration" element={<ProtectedRoute role="admin"><AdminServicePage serviceType="gst-registration" /></ProtectedRoute>} />
-          <Route path="/admin/gst-returns" element={<ProtectedRoute role="admin"><AdminServicePage serviceType="gst-returns" /></ProtectedRoute>} />
-          <Route path="/admin/fssai" element={<ProtectedRoute role="admin"><AdminServicePage serviceType="fssai" /></ProtectedRoute>} />
-          <Route path="/admin/msme" element={<ProtectedRoute role="admin"><AdminServicePage serviceType="msme" /></ProtectedRoute>} />
-          <Route path="/admin/cma" element={<ProtectedRoute role="admin"><AdminServicePage serviceType="cma" /></ProtectedRoute>} />
-          <Route path="/admin/tax-planning" element={<ProtectedRoute role="admin"><AdminServicePage serviceType="tax-planning" /></ProtectedRoute>} />
-          <Route path="/admin/documents" element={<ProtectedRoute role="admin"><AdminDocuments /></ProtectedRoute>} />
-          <Route path="/admin/messages" element={<ProtectedRoute role="admin"><AdminMessages /></ProtectedRoute>} />
-          <Route path="/admin/feedback" element={<ProtectedRoute role="admin"><AdminFeedback /></ProtectedRoute>} />
-          <Route path="/admin/notifications" element={<ProtectedRoute role="admin"><AdminNotifications /></ProtectedRoute>} />
-          <Route path="/admin/settings" element={<ProtectedRoute role="admin"><AdminSettings /></ProtectedRoute>} />
+            <Route path="/admin/login" element={<AdminLoginPage />} />
+            <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
+            <Route path="/admin/enquiries" element={<ProtectedRoute role="admin"><AdminEnquiries /></ProtectedRoute>} />
+            <Route path="/admin/consultations" element={<ProtectedRoute role="admin"><AdminConsultations /></ProtectedRoute>} />
+            <Route path="/admin/customers" element={<ProtectedRoute role="admin"><AdminCustomers /></ProtectedRoute>} />
+            <Route path="/admin/documents" element={<ProtectedRoute role="admin"><AdminDocuments /></ProtectedRoute>} />
+            <Route path="/admin/cms" element={<ProtectedRoute role="admin"><AdminCmsAndLogs /></ProtectedRoute>} />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </AuthProvider>
   );

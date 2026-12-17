@@ -1,6 +1,8 @@
 node_modules/
 client/dist/
+server/dist/
 server/uploads/
+server/private_uploads/
 .env
 server/.env
 client/.env
