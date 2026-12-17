@@ -25,6 +25,8 @@ function getPasswordStrength(pw: string): { score: number; label: string; color:
 
 export default function LoginPage() {
   const [mode, setMode] = useState<'login' | 'register' | 'verify'>('login');
+  const [loginMethod, setLoginMethod] = useState<'otp' | 'password'>('otp');
+  const [verifyPurpose, setVerifyPurpose] = useState<'REGISTRATION' | 'LOGIN_2FA'>('REGISTRATION');
   const [loginData, setLoginData] = useState({ email: '', password: '' });
   const [showLoginPw, setShowLoginPw] = useState(false);
   const [showRegPw, setShowRegPw] = useState(false);
@@ -62,6 +64,21 @@ export default function LoginPage() {
     setInfo('');
     setLoading(true);
     try {
+      if (loginMethod === 'otp') {
+        const res = await apiRequest('/auth/login-otp/request', {
+          method: 'POST',
+          body: { email: loginData.email },
+        });
+        setVerifyEmail(loginData.email);
+        setVerifyPurpose('LOGIN_2FA');
+        setOtp('');
+        setVerifiedOk(false);
+        setCooldown(60);
+        setInfo(res.message);
+        setMode('verify');
+        return;
+      }
+
       const data = await apiRequest('/auth/login', { method: 'POST', body: loginData });
       const accountType = ['SUPER_ADMIN', 'ADMIN', 'STAFF'].includes(data.user?.role)
         ? 'admin'
@@ -72,6 +89,7 @@ export default function LoginPage() {
       const eObj = err as Error & { code?: string };
       if (eObj.code === 'EMAIL_NOT_VERIFIED') {
         setVerifyEmail(loginData.email);
+        setVerifyPurpose('REGISTRATION');
         setMode('verify');
         setInfo('Your email is not verified yet. Enter your 6-digit OTP or request a new one.');
       } else {
@@ -94,6 +112,9 @@ export default function LoginPage() {
     try {
       const res = await apiRequest('/auth/register', { method: 'POST', body: regData });
       setVerifyEmail(res.email);
+      setVerifyPurpose('REGISTRATION');
+      setOtp('');
+      setVerifiedOk(false);
       setCooldown(60);
       setInfo(res.message);
       setMode('verify');
@@ -113,13 +134,18 @@ export default function LoginPage() {
     setError('');
     setLoading(true);
     try {
-      const data = await apiRequest('/auth/verify-email', {
+      const endpoint =
+        verifyPurpose === 'LOGIN_2FA' ? '/auth/login-otp/verify' : '/auth/verify-email';
+      const data = await apiRequest(endpoint, {
         method: 'POST',
         body: { email: verifyEmail, otp },
       });
       setVerifiedOk(true);
-      loginSuccess({ token: data.token, user: data.user, accountType: 'user' });
-      setTimeout(() => navigate(from || '/dashboard'), 900);
+      const accountType = ['SUPER_ADMIN', 'ADMIN', 'STAFF'].includes(data.user?.role)
+        ? 'admin'
+        : 'user';
+      loginSuccess({ token: data.token, user: data.user, accountType });
+      setTimeout(() => navigate(accountType === 'admin' ? '/admin' : from || '/dashboard'), 900);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Invalid OTP.');
     } finally {
@@ -132,10 +158,16 @@ export default function LoginPage() {
     setError('');
     setInfo('');
     try {
-      const res = await apiRequest('/auth/resend-otp', {
-        method: 'POST',
-        body: { email: verifyEmail, purpose: 'REGISTRATION' },
-      });
+      const res =
+        verifyPurpose === 'LOGIN_2FA'
+          ? await apiRequest('/auth/login-otp/request', {
+              method: 'POST',
+              body: { email: verifyEmail },
+            })
+          : await apiRequest('/auth/resend-otp', {
+              method: 'POST',
+              body: { email: verifyEmail, purpose: 'REGISTRATION' },
+            });
       setCooldown(60);
       setInfo(res.message);
     } catch (err: unknown) {
@@ -228,7 +260,34 @@ export default function LoginPage() {
                   className="space-y-4"
                 >
                   <h1 className="font-serif text-3xl font-normal text-charcoal mb-1">Welcome Back</h1>
-                  <p className="text-sm text-muted mb-4">Sign in to access your Anugrah portal.</p>
+                  <p className="text-sm text-muted mb-3">Sign in to access your Anugrah portal.</p>
+
+                  <div className="inline-flex rounded-full bg-cream p-1 ring-1 ring-inset ring-hairline mb-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLoginMethod('otp');
+                        setError('');
+                      }}
+                      className={`rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider transition-all ${
+                        loginMethod === 'otp' ? 'bg-burgundy text-ivory shadow-sm' : 'text-muted'
+                      }`}
+                    >
+                      Email OTP
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLoginMethod('password');
+                        setError('');
+                      }}
+                      className={`rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider transition-all ${
+                        loginMethod === 'password' ? 'bg-burgundy text-ivory shadow-sm' : 'text-muted'
+                      }`}
+                    >
+                      Password
+                    </button>
+                  </div>
 
                   <Input
                     label="Email Address"
@@ -239,25 +298,27 @@ export default function LoginPage() {
                     onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
                     required
                   />
-                  <div className="relative">
-                    <Input
-                      label="Password"
-                      name="password"
-                      type={showLoginPw ? 'text' : 'password'}
-                      autoComplete="current-password"
-                      value={loginData.password}
-                      onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
-                      required
-                    />
-                    <button
-                      type="button"
-                      aria-label="Toggle password visibility"
-                      onClick={() => setShowLoginPw(!showLoginPw)}
-                      className="absolute right-3.5 top-9 text-muted hover:text-charcoal"
-                    >
-                      {showLoginPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                    </button>
-                  </div>
+                  {loginMethod === 'password' && (
+                    <div className="relative">
+                      <Input
+                        label="Password"
+                        name="password"
+                        type={showLoginPw ? 'text' : 'password'}
+                        autoComplete="current-password"
+                        value={loginData.password}
+                        onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
+                        required
+                      />
+                      <button
+                        type="button"
+                        aria-label="Toggle password visibility"
+                        onClick={() => setShowLoginPw(!showLoginPw)}
+                        className="absolute right-3.5 top-9 text-muted hover:text-charcoal"
+                      >
+                        {showLoginPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
+                    </div>
+                  )}
                   <div className="flex items-center justify-between text-xs pt-1">
                     <Link to="/forgot-password" className="text-burgundy no-underline hover:underline">
                       Forgot Password?
@@ -267,7 +328,7 @@ export default function LoginPage() {
                     </Link>
                   </div>
                   <Button type="submit" variant="primary" size="lg" loading={loading} className="w-full">
-                    Sign In
+                    {loginMethod === 'otp' ? 'Send Login OTP' : 'Sign In'}
                   </Button>
                 </motion.form>
               )}
@@ -406,7 +467,11 @@ export default function LoginPage() {
                       )}
                     </motion.div>
                     <h1 className="font-serif text-3xl font-normal text-charcoal">
-                      {verifiedOk ? 'Email Verified' : 'Enter Verification Code'}
+                      {verifiedOk
+                        ? verifyPurpose === 'LOGIN_2FA'
+                          ? 'Signed In'
+                          : 'Email Verified'
+                        : 'Enter Verification Code'}
                     </h1>
                     <p className="mt-2 text-sm text-muted">
                       Enter the 6-digit code sent to{' '}
@@ -424,7 +489,11 @@ export default function LoginPage() {
                     disabled={verifiedOk}
                     className="w-full"
                   >
-                    {verifiedOk ? 'Redirecting...' : 'Verify & Activate Account'}
+                    {verifiedOk
+                      ? 'Redirecting...'
+                      : verifyPurpose === 'LOGIN_2FA'
+                        ? 'Verify & Sign In'
+                        : 'Verify & Activate Account'}
                   </Button>
 
                   <div className="flex items-center justify-between text-xs pt-2 border-t border-hairline">

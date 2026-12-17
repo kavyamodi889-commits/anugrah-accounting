@@ -5,6 +5,7 @@ import { AppError } from '../middleware/errorHandler';
 
 export type EmailTemplateName =
   | 'REGISTRATION_OTP'
+  | 'LOGIN_OTP'
   | 'WELCOME'
   | 'PASSWORD_RESET_OTP'
   | 'PASSWORD_CHANGED'
@@ -54,6 +55,21 @@ export const emailTemplates = {
         'Verify Your Email Address',
         `<p>Hello <strong>${name}</strong>,</p>
          <p>Thank you for registering with Anugrah Accounting Service. Use the verification code below to activate your account:</p>
+         <div style="margin:24px 0;padding:18px;background:#F8F6F1;border:1px solid #C6A66B;border-radius:12px;text-align:center;font-size:30px;font-weight:700;letter-spacing:0.28em;color:#29252D;">
+           ${otp}
+         </div>
+         <p style="font-size:13px;color:#77717A;">This code is valid for <strong>${minutes} minutes</strong> and can only be used once.</p>`
+      ),
+    };
+  },
+  loginOtp(name: string, otp: string, minutes: number) {
+    return {
+      subject: 'Your Login Verification Code — Anugrah Accounting',
+      text: `Hello ${name},\n\nYour 6-digit login verification code is: ${otp}\nThis code expires in ${minutes} minutes.`,
+      html: wrapLuxuryTemplate(
+        'Sign In Verification Code',
+        `<p>Hello <strong>${name}</strong>,</p>
+         <p>Use the one-time verification code below to sign in to your Anugrah Accounting portal:</p>
          <div style="margin:24px 0;padding:18px;background:#F8F6F1;border:1px solid #C6A66B;border-radius:12px;text-align:center;font-size:30px;font-weight:700;letter-spacing:0.28em;color:#29252D;">
            ${otp}
          </div>

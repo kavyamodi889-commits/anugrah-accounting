@@ -274,6 +274,87 @@ router.post('/login', authLimiter, validateBody(loginSchema), async (req, res, n
   }
 });
 
+// 4b. Request Login OTP
+router.post('/login-otp/request', authLimiter, validateBody(forgotSchema), async (req, res, next) => {
+  try {
+    const { email } = req.body;
+    const user = await prisma.user.findUnique({ where: { email } });
+
+    if (!user || user.status !== UserStatus.ACTIVE) {
+      return res.json({
+        message: 'If an active account exists for this email, a 6-digit login code has been sent.',
+      });
+    }
+
+    const { otp, expiresInMinutes } = await issueOtp({
+      userId: user.id,
+      email: user.email,
+      purpose: OtpPurpose.LOGIN_2FA,
+    });
+
+    const tpl = emailTemplates.loginOtp(user.name, otp, expiresInMinutes);
+    await sendTransactionalEmail({
+      to: user.email,
+      subject: tpl.subject,
+      templateName: 'LOGIN_OTP',
+      html: tpl.html,
+      text: tpl.text,
+    });
+
+    res.json({ message: 'A 6-digit login code has been sent to your email.' });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// 4c. Verify Login OTP
+router.post('/login-otp/verify', authLimiter, validateBody(verifyEmailSchema), async (req, res, next) => {
+  try {
+    const { email, otp } = req.body;
+    const user = await prisma.user.findUnique({
+      where: { email },
+      include: { role: true },
+    });
+
+    if (!user || user.status !== UserStatus.ACTIVE) {
+      throw new AppError('Invalid email or verification code.', 401);
+    }
+
+    await verifyOtp({ email, otp, purpose: OtpPurpose.LOGIN_2FA });
+    await prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
+
+    const token = await createUserSession(req, res, {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      role: user.role.name,
+    });
+
+    await prisma.auditLog.create({
+      data: {
+        userId: user.id,
+        action: 'LOGIN_OTP',
+        entityType: 'users',
+        entityId: String(user.id),
+        ipAddress: req.ip || null,
+      },
+    });
+
+    res.json({
+      token,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+        role: user.role.name,
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // 5. Logout
 router.post('/logout', optionalAuth, async (req, res, next) => {
   try {
