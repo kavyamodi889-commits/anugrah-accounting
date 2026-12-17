@@ -276,19 +276,29 @@ export default function HomePage() {
       <LuxuryNavbar />
 
       {/* 1. Asymmetrical Editorial 3D Hero */}
-      <section id="home" className="editorial-paper relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-24">
+      <section id="home" className="editorial-paper relative overflow-hidden pt-6 pb-20 md:pt-10 md:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Sovereign Ledger Broadsheet Masthead */}
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-y border-hairline py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-muted">
+            <span className="flex items-center gap-2 text-burgundy">
+              <span className="h-1.5 w-1.5 rounded-full bg-sage" />
+              Anugrah Accounting &middot; Est. Karamsad, Gujarat
+            </span>
+            <span className="tabular-nums-ledger">
+              Taxation &middot; Statutory Compliance &middot; FY 2026&ndash;27
+            </span>
+          </div>
+
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-2 rounded-full bg-cream px-3.5 py-1 text-xs font-medium text-burgundy ring-1 ring-inset ring-taupe/50 mb-6">
-                <span className="h-1.5 w-1.5 rounded-full bg-sage" />
-                Karamsad, Gujarat &middot; Accounting &amp; Tax Advisory
+                Contemporary Financial Stewardship
               </span>
-              <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] font-normal tracking-[-0.025em] leading-[1.05] text-charcoal">
+              <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.5rem] font-normal tracking-[-0.03em] leading-[1.02] text-charcoal">
                 Financial Clarity. <br className="hidden sm:inline" />
                 <span className="italic text-burgundy">Business Confidence.</span>
               </h1>
-              <p className="mt-6 max-w-[50ch] text-base sm:text-lg leading-relaxed text-muted">
+              <p className="mt-6 max-w-[48ch] text-base sm:text-lg leading-relaxed text-muted">
                 Thoughtful accounting, taxation, and compliance solutions for individuals
                 and businesses—crafted with personal accountability.
               </p>
@@ -329,8 +339,24 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <Hero3DScene />
+            <div className="lg:col-span-6">
+              <div className="relative overflow-hidden rounded-[2rem] bg-burgundy p-4 sm:p-6 shadow-2xl ring-1 ring-champagne/40">
+                <div className="mb-3 flex items-center justify-between border-b border-white/15 pb-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-rose/90">
+                  <span>Fig. 01 &mdash; Sovereign Ledger</span>
+                  <span>Interactive 3D</span>
+                </div>
+                <div className="rounded-2xl bg-ivory/95 overflow-hidden">
+                  <Hero3DScene />
+                </div>
+                <div className="mt-3 flex items-center justify-between text-[11px] text-rose/85">
+                  <span className="font-editorial italic text-sm text-ivory">
+                    Clarity in numbers, structured for growth.
+                  </span>
+                  <span className="tabular-nums-ledger uppercase tracking-widest text-[10px]">
+                    Drag to Orbit
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
