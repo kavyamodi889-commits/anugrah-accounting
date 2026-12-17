@@ -37,6 +37,7 @@ import { Input } from '../components/ui/Input';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../api/client';
+import { editorialEase, spring } from '../lib/motionTokens';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -276,10 +277,15 @@ export default function HomePage() {
       <LuxuryNavbar />
 
       {/* 1. Asymmetrical Editorial 3D Hero */}
-      <section id="home" className="editorial-paper relative overflow-hidden pt-6 pb-20 md:pt-10 md:pb-24">
+      <section id="home" className="editorial-paper relative overflow-hidden pt-6 pb-16 md:pt-10 md:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Sovereign Ledger Broadsheet Masthead */}
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-3 border-y border-hairline py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-muted">
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: editorialEase }}
+            className="mb-10 flex flex-wrap items-center justify-between gap-3 border-y border-hairline py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-muted"
+          >
             <span className="flex items-center gap-2 text-burgundy">
               <span className="h-1.5 w-1.5 rounded-full bg-sage" />
               Anugrah Accounting &middot; Est. Karamsad, Gujarat
@@ -287,20 +293,29 @@ export default function HomePage() {
             <span className="tabular-nums-ledger">
               Taxation &middot; Statutory Compliance &middot; FY 2026&ndash;27
             </span>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 rounded-full bg-cream px-3.5 py-1 text-xs font-medium text-burgundy ring-1 ring-inset ring-taupe/50 mb-6">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, ease: editorialEase, delay: 0.08 }}
+              className="lg:col-span-6"
+            >
+              <span className="inline-flex items-center gap-2 rounded-full bg-cream px-3.5 py-1 text-xs font-medium text-burgundy ring-1 ring-inset ring-taupe/60 mb-6">
+                <ShieldCheck className="h-3.5 w-3.5 text-sage" />
                 Contemporary Financial Stewardship
               </span>
-              <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.5rem] font-normal tracking-[-0.03em] leading-[1.02] text-charcoal">
+              <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.65rem] font-normal tracking-[-0.03em] leading-[1.01] text-charcoal">
                 Financial Clarity. <br className="hidden sm:inline" />
                 <span className="italic text-burgundy">Business Confidence.</span>
               </h1>
-              <p className="mt-6 max-w-[48ch] text-base sm:text-lg leading-relaxed text-muted">
+              <p className="font-editorial mt-5 text-xl sm:text-2xl italic text-burgundy/85">
+                &ldquo;Precision in every ledger, personal accountability in every filing.&rdquo;
+              </p>
+              <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-muted">
                 Thoughtful accounting, taxation, and compliance solutions for individuals
-                and businesses—crafted with personal accountability.
+                and enterprises—supported by a verified digital client vault.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a href="#services" className="no-underline">
@@ -319,45 +334,68 @@ export default function HomePage() {
               {/* Sovereign Ledger 1px Hairline Trust Strip */}
               <div className="mt-10 grid grid-cols-3 gap-4 border-t border-hairline pt-6 max-w-lg">
                 <div>
-                  <div className="font-serif text-2xl text-charcoal tabular-nums-ledger">08+</div>
+                  <div className="font-serif text-2xl sm:text-3xl text-charcoal tabular-nums-ledger">08+</div>
                   <div className="text-[11px] uppercase tracking-[0.14em] text-muted mt-0.5">
                     Advisory Pillars
                   </div>
                 </div>
                 <div className="border-l border-hairline pl-4">
-                  <div className="font-serif text-2xl text-charcoal tabular-nums-ledger">OTP</div>
+                  <div className="font-serif text-2xl sm:text-3xl text-charcoal tabular-nums-ledger">OTP</div>
                   <div className="text-[11px] uppercase tracking-[0.14em] text-muted mt-0.5">
                     Verified Portal
                   </div>
                 </div>
                 <div className="border-l border-hairline pl-4">
-                  <div className="font-serif text-2xl text-burgundy">Direct</div>
+                  <div className="font-serif text-2xl sm:text-3xl text-burgundy">Direct</div>
                   <div className="text-[11px] uppercase tracking-[0.14em] text-muted mt-0.5">
                     Stewardship
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-[2rem] bg-burgundy p-4 sm:p-6 shadow-2xl ring-1 ring-champagne/40">
-                <div className="mb-3 flex items-center justify-between border-b border-white/15 pb-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-rose/90">
-                  <span>Fig. 01 &mdash; Sovereign Ledger</span>
-                  <span>Interactive 3D</span>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ ...spring.gentle, delay: 0.14 }}
+              className="lg:col-span-6"
+            >
+              <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-cream via-ivory to-cream p-5 sm:p-7 shadow-[0_24px_60px_-24px_rgba(84,43,56,0.18)] ring-1 ring-inset ring-taupe/70">
+                <div className="mb-3 flex items-center justify-between border-b border-hairline pb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-burgundy">
+                  <span className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-burgundy" />
+                    Fig. 01 &mdash; Sovereign Ledger
+                  </span>
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] text-muted ring-1 ring-hairline">
+                    Interactive 3D
+                  </span>
                 </div>
-                <div className="rounded-2xl bg-ivory/95 overflow-hidden">
+
+                <div className="relative rounded-2xl bg-radial from-white/70 to-transparent">
                   <Hero3DScene />
                 </div>
-                <div className="mt-3 flex items-center justify-between text-[11px] text-rose/85">
-                  <span className="font-editorial italic text-sm text-ivory">
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3 text-xs text-muted">
+                  <span className="font-editorial italic text-base text-charcoal">
                     Clarity in numbers, structured for growth.
                   </span>
-                  <span className="tabular-nums-ledger uppercase tracking-widest text-[10px]">
-                    Drag to Orbit
+                  <span className="tabular-nums-ledger uppercase tracking-[0.18em] text-[10px] text-burgundy font-medium">
+                    Move cursor to tilt
                   </span>
                 </div>
               </div>
-            </div>
+            </motion.div>
+          </div>
+
+          {/* Subtle Editorial Scroll Indicator */}
+          <div className="mt-12 flex items-center justify-center">
+            <a
+              href="#about"
+              className="group inline-flex flex-col items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.24em] text-muted no-underline hover:text-burgundy transition-colors"
+            >
+              <span>Scroll to explore</span>
+              <span className="h-5 w-[1px] bg-taupe group-hover:bg-burgundy transition-colors" />
+            </a>
           </div>
         </div>
       </section>
