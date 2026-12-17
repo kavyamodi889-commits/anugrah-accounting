@@ -518,7 +518,7 @@ export default function HomePage() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a href="#contact" className="no-underline">
-              <Button className="bg-ivory text-burgundy hover:bg-cream border-ivory" size="lg">
+              <Button variant="ivory" size="lg">
                 Book a Consultation
               </Button>
             </a>
