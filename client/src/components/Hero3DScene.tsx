@@ -23,33 +23,37 @@ class WebGLErrorBoundary extends Component<
 function ArchitecturalWorld({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
   const groupRef = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
+  const orbitRef = useRef<THREE.Group>(null);
 
   useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
     if (groupRef.current) {
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
-        mouse.current.x * 0.35 + t * 0.1,
+        mouse.current.x * 0.38 + t * 0.11,
         0.05
       );
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
-        mouse.current.y * 0.15,
+        mouse.current.y * 0.16,
         0.05
       );
     }
     if (ringRef.current) {
-      ringRef.current.rotation.z += delta * 0.12;
+      ringRef.current.rotation.z += delta * 0.14;
+    }
+    if (orbitRef.current) {
+      orbitRef.current.rotation.y -= delta * 0.25;
     }
   });
 
   return (
-    <Float speed={1.4} rotationIntensity={0.2} floatIntensity={0.4}>
+    <Float speed={1.5} rotationIntensity={0.22} floatIntensity={0.45}>
       <group ref={groupRef}>
         {/* Deep Burgundy Architectural Arch Ring */}
         <mesh ref={ringRef} rotation={[Math.PI / 5, 0.2, 0]} castShadow>
           <torusGeometry args={[1.65, 0.055, 24, 96]} />
-          <meshStandardMaterial color="#542B38" metalness={0.45} roughness={0.32} />
+          <meshStandardMaterial color="#542B38" metalness={0.48} roughness={0.28} />
         </mesh>
 
         {/* Soft Taupe Secondary Ring */}
@@ -57,6 +61,18 @@ function ArchitecturalWorld({ mouse }: { mouse: React.MutableRefObject<{ x: numb
           <torusGeometry args={[1.3, 0.025, 20, 80]} />
           <meshStandardMaterial color="#C7BCAF" metalness={0.35} roughness={0.45} />
         </mesh>
+
+        {/* Orbiting Architectural Nodes */}
+        <group ref={orbitRef}>
+          <mesh position={[1.65, 0.25, 0]} castShadow>
+            <octahedronGeometry args={[0.11, 0]} />
+            <meshStandardMaterial color="#C6AA83" metalness={0.75} roughness={0.22} />
+          </mesh>
+          <mesh position={[-1.5, -0.2, 0.5]} castShadow>
+            <sphereGeometry args={[0.08, 24, 24]} />
+            <meshStandardMaterial color="#89947D" metalness={0.35} roughness={0.35} />
+          </mesh>
+        </group>
 
         {/* Central Frosted Ledger Planes */}
         <mesh position={[0, 0.2, -0.15]} rotation={[0.1, -0.25, 0]} castShadow>

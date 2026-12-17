@@ -1,5 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   Calculator,
   FileText,
@@ -25,12 +28,17 @@ import { LuxuryNavbar } from '../components/LuxuryNavbar';
 import { LuxuryFooter } from '../components/LuxuryFooter';
 import { Hero3DScene } from '../components/Hero3DScene';
 import { WhatsAppFloat } from '../components/WhatsAppFloat';
+import { ScrollProgressBar } from '../components/ScrollProgressBar';
+import { BentoServiceCard } from '../components/BentoServiceCard';
+import { InteractiveServiceFinder } from '../components/InteractiveServiceFinder';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../api/client';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface FeedbackItem {
   id: number;
@@ -169,11 +177,38 @@ const FAQS = [
 export default function HomePage() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const processRef = useRef<HTMLDivElement>(null);
 
-  const [, setIntroDone] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
   const [activeCategory, setActiveCategory] = useState('all');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [feedbacks, setFeedbacks] = useState<FeedbackItem[]>([]);
+
+  useEffect(() => {
+    if (!introDone || !processRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.process-step-card',
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: processRef.current,
+            start: 'top 80%',
+            once: true,
+          },
+        }
+      );
+    }, processRef);
+
+    return () => ctx.revert();
+  }, [introDone]);
 
   const [contactForm, setContactForm] = useState({
     name: '',
@@ -236,6 +271,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-ivory text-charcoal">
+      <ScrollProgressBar />
       <CinematicPreloader onComplete={() => setIntroDone(true)} />
       <LuxuryNavbar />
 
@@ -339,9 +375,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Asymmetric Bento Service Showcase */}
+      {/* 3. Interactive Service Finder & Asymmetric Bento Showcase */}
       <section id="services" className="py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-16">
+            <InteractiveServiceFinder />
+          </div>
+
           <SectionHeader
             title="Specialized Accounting &amp; Tax Services"
             subtitle="Explore our core practice areas or begin an online application through your client portal."
@@ -353,68 +393,53 @@ export default function HomePage() {
               { key: 'tax', label: 'Taxation' },
               { key: 'registration', label: 'Registrations' },
               { key: 'compliance', label: 'Compliance & Advisory' },
-            ].map((tab) => (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => setActiveCategory(tab.key)}
-                className={`rounded-full px-4 py-1.5 text-sm transition-colors duration-200 ${
-                  activeCategory === tab.key
-                    ? 'bg-burgundy text-ivory'
-                    : 'bg-white text-muted ring-1 ring-inset ring-hairline hover:bg-cream hover:text-charcoal'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
-            {filteredServices.map((srv, idx) => {
-              const Icon = srv.icon;
-              const colSpan = activeCategory === 'all' ? srv.span : 'lg:col-span-4';
+            ].map((tab) => {
+              const active = activeCategory === tab.key;
               return (
-                <div
-                  key={srv.key}
-                  className={`${colSpan} flex flex-col justify-between rounded-3xl ${srv.surface} p-7 md:p-8 ring-1 ring-inset ring-hairline transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:ring-burgundy/40 hover:shadow-[0_18px_40px_-14px_rgba(37,39,42,0.08)]`}
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setActiveCategory(tab.key)}
+                  className={`relative rounded-full px-4 py-1.5 text-sm transition-colors duration-200 ${
+                    active ? 'text-ivory' : 'bg-white text-muted ring-1 ring-inset ring-hairline hover:text-charcoal'
+                  }`}
                 >
-                  <div>
-                    <div className="mb-5 flex items-center justify-between gap-3">
-                      <span className="rounded-full bg-ivory px-3 py-1 text-xs font-medium text-charcoal ring-1 ring-inset ring-hairline">
-                        #{String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span className="text-xs font-medium text-sage">{srv.tag}</span>
-                    </div>
-                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-ivory text-burgundy ring-1 ring-inset ring-hairline">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-serif text-2xl font-normal text-charcoal">{srv.title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-muted">{srv.desc}</p>
-                  </div>
-                  <div className="mt-6 flex items-center justify-between pt-4 border-t border-hairline/70">
-                    <Link
-                      to={`/services/info/${srv.slug}`}
-                      className="text-sm font-medium text-charcoal underline decoration-taupe underline-offset-4 hover:decoration-burgundy hover:text-burgundy"
-                    >
-                      Learn More
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => handleApply(srv.path)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-burgundy transition-colors hover:text-burgundy-dark"
-                    >
-                      Apply <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </div>
+                  {active && (
+                    <motion.span
+                      layoutId="service-tab-pill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-burgundy"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
               );
             })}
           </div>
+
+          <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
+            <AnimatePresence mode="popLayout">
+              {filteredServices.map((srv, idx) => (
+                <BentoServiceCard
+                  key={srv.key}
+                  index={idx}
+                  title={srv.title}
+                  desc={srv.desc}
+                  tag={srv.tag}
+                  slug={srv.slug}
+                  icon={srv.icon}
+                  colSpan={activeCategory === 'all' ? srv.span : 'lg:col-span-4'}
+                  surface={srv.surface}
+                  onApply={() => handleApply(srv.path)}
+                />
+              ))}
+            </AnimatePresence>
+          </motion.div>
         </div>
       </section>
 
-      {/* 4. How It Works (5-Step Sequence) */}
-      <section id="process" className="border-y border-hairline bg-white py-20 md:py-24">
+      {/* 4. How It Works (5-Step GSAP Staggered Sequence) */}
+      <section ref={processRef} id="process" className="border-y border-hairline bg-white py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title="How Our Engagement Works"
@@ -425,7 +450,7 @@ export default function HomePage() {
             {HOW_IT_WORKS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-3xl bg-ivory/70 p-6 ring-1 ring-inset ring-hairline flex flex-col justify-between"
+                className="process-step-card rounded-3xl bg-ivory/70 p-6 ring-1 ring-inset ring-hairline flex flex-col justify-between transition-colors hover:bg-cream"
               >
                 <div>
                   <span className="inline-block rounded-full bg-burgundy/10 px-3 py-1 text-xs font-semibold text-burgundy">
