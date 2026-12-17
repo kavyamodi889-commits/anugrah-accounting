@@ -9,7 +9,7 @@ RUN npm run build
 # Stage 2: Build & Run Node.js TypeScript + Prisma backend
 FROM node:20-alpine
 WORKDIR /app
-ENV NODE_ENV=production
+RUN apk add --no-cache openssl
 
 COPY server/package*.json ./server/
 COPY server/prisma ./server/prisma/
@@ -21,5 +21,6 @@ RUN npm --prefix server run build
 
 COPY --from=client-build /app/client/dist ./client/dist
 
+ENV NODE_ENV=production
 EXPOSE 5000
 CMD ["sh", "-c", "npx --prefix server prisma db push --skip-generate && npx --prefix server prisma db seed || true && node server/dist/server.js"]
