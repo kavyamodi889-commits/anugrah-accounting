@@ -11,7 +11,9 @@ import { AppError } from '../middleware/errorHandler';
 const router = Router();
 router.use(requireAuth);
 
-const PRIVATE_UPLOADS_DIR = path.join(__dirname, '..', '..', 'private_uploads');
+const PRIVATE_UPLOADS_DIR = process.env.VERCEL
+  ? '/tmp/anugrah_private_uploads'
+  : path.join(__dirname, '..', '..', 'private_uploads');
 if (!fs.existsSync(PRIVATE_UPLOADS_DIR)) {
   fs.mkdirSync(PRIVATE_UPLOADS_DIR, { recursive: true });
 }
