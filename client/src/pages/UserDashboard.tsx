@@ -17,6 +17,7 @@ import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
+import { AnimatedDocumentDropzone } from '../components/AnimatedDocumentDropzone';
 import { SERVICE_DETAILS } from '../data/services';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../api/client';
@@ -94,6 +95,9 @@ export default function UserDashboard() {
   });
   const [docForm, setDocForm] = useState({ documentType: 'Identity Proof', enquiryId: '' });
   const [docFile, setDocFile] = useState<File | null>(null);
+  const [uploadStatus, setUploadStatus] = useState<'idle' | 'uploading' | 'success' | 'error'>('idle');
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadError, setUploadError] = useState('');
   const [consultForm, setConsultForm] = useState({
     preferredDate: '',
     preferredTime: '10:30 AM',
@@ -144,21 +148,42 @@ export default function UserDashboard() {
     }
   };
 
-  const handleUploadDoc = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const executeUploadDoc = async () => {
     if (!docFile) return;
+    setUploadStatus('uploading');
+    setUploadProgress(25);
+    setUploadError('');
+    const timer = window.setInterval(() => {
+      setUploadProgress((p) => (p < 85 ? p + 12 : p));
+    }, 180);
     try {
       const fd = new FormData();
       fd.append('file', docFile);
       fd.append('documentType', docForm.documentType);
       if (docForm.enquiryId) fd.append('enquiryId', docForm.enquiryId);
       await apiRequest('/documents', { method: 'POST', body: fd });
+      window.clearInterval(timer);
+      setUploadProgress(100);
+      setUploadStatus('success');
       showMsg('success', 'Document uploaded securely.');
-      setDocFile(null);
+      setTimeout(() => {
+        setDocFile(null);
+        setUploadStatus('idle');
+        setUploadProgress(0);
+      }, 900);
       loadDashboard();
     } catch (err: unknown) {
-      showMsg('error', err instanceof Error ? err.message : 'Upload failed.');
+      window.clearInterval(timer);
+      const errText = err instanceof Error ? err.message : 'Upload failed.';
+      setUploadStatus('error');
+      setUploadError(errText);
+      showMsg('error', errText);
     }
+  };
+
+  const handleUploadDoc = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await executeUploadDoc();
   };
 
   const handleBookConsultation = async (e: React.FormEvent) => {
@@ -444,22 +469,29 @@ export default function UserDashboard() {
                   </select>
                 </div>
                 <div>
-                  <label
-                    htmlFor="doc_file"
-                    className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted"
-                  >
-                    Select File (PDF, JPG, PNG — Max 10MB)
-                  </label>
-                  <input
-                    id="doc_file"
-                    type="file"
-                    accept=".pdf,.jpg,.jpeg,.png,.webp"
-                    onChange={(e) => setDocFile(e.target.files?.[0] || null)}
-                    required
-                    className="w-full text-sm text-muted"
+                  <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted">
+                    Document File
+                  </span>
+                  <AnimatedDocumentDropzone
+                    file={docFile}
+                    onFileSelect={(f) => {
+                      setDocFile(f);
+                      setUploadStatus('idle');
+                      setUploadError('');
+                    }}
+                    status={uploadStatus}
+                    progress={uploadProgress}
+                    errorMessage={uploadError}
+                    onRetry={executeUploadDoc}
                   />
                 </div>
-                <Button type="submit" variant="primary" className="w-full">
+                <Button
+                  type="submit"
+                  variant="primary"
+                  className="w-full"
+                  disabled={!docFile || uploadStatus === 'uploading'}
+                  loading={uploadStatus === 'uploading'}
+                >
                   Upload Securely
                 </Button>
               </form>

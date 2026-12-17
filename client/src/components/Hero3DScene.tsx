@@ -27,15 +27,21 @@ function ArchitecturalWorld({ mouse }: { mouse: React.MutableRefObject<{ x: numb
 
   useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
+    const scrollProgress = Math.min(window.scrollY / 600, 1);
     if (groupRef.current) {
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
-        mouse.current.x * 0.38 + t * 0.11,
+        mouse.current.x * 0.38 + t * 0.11 + scrollProgress * 0.45,
         0.05
       );
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
-        mouse.current.y * 0.16,
+        mouse.current.y * 0.16 - scrollProgress * 0.12,
+        0.05
+      );
+      groupRef.current.position.y = THREE.MathUtils.lerp(
+        groupRef.current.position.y,
+        -scrollProgress * 0.25,
         0.05
       );
     }
@@ -101,6 +107,12 @@ function ArchitecturalWorld({ mouse }: { mouse: React.MutableRefObject<{ x: numb
         <mesh position={[0, -1.14, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <cylinderGeometry args={[1.45, 1.55, 0.06, 64]} />
           <meshStandardMaterial color="#EEE8DE" metalness={0.05} roughness={0.7} />
+        </mesh>
+
+        {/* Champagne Ledger Precision Bar */}
+        <mesh position={[0, 1.15, 0.15]} rotation={[0, 0, -0.04]} castShadow>
+          <boxGeometry args={[1.8, 0.035, 0.035]} />
+          <meshStandardMaterial color="#C6AA83" metalness={0.8} roughness={0.22} />
         </mesh>
       </group>
     </Float>

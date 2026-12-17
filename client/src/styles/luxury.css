@@ -40,6 +40,20 @@
   font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
+.tabular-nums-ledger {
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-rule {
+  border-color: var(--border-hairline);
+}
+
+.editorial-paper {
+  background-color: var(--bg-ivory);
+  background-image: radial-gradient(rgba(84, 43, 56, 0.025) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -276,7 +276,7 @@ export default function HomePage() {
       <LuxuryNavbar />
 
       {/* 1. Asymmetrical Editorial 3D Hero */}
-      <section id="home" className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28">
+      <section id="home" className="editorial-paper relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -296,7 +296,7 @@ export default function HomePage() {
                 <a href="#services" className="no-underline">
                   <Button variant="primary" size="lg">
                     Explore Our Services
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </Button>
                 </a>
                 <a href="#contact" className="no-underline">
@@ -304,6 +304,28 @@ export default function HomePage() {
                     Book a Consultation
                   </Button>
                 </a>
+              </div>
+
+              {/* Sovereign Ledger 1px Hairline Trust Strip */}
+              <div className="mt-10 grid grid-cols-3 gap-4 border-t border-hairline pt-6 max-w-lg">
+                <div>
+                  <div className="font-serif text-2xl text-charcoal tabular-nums-ledger">08+</div>
+                  <div className="text-[11px] uppercase tracking-[0.14em] text-muted mt-0.5">
+                    Advisory Pillars
+                  </div>
+                </div>
+                <div className="border-l border-hairline pl-4">
+                  <div className="font-serif text-2xl text-charcoal tabular-nums-ledger">OTP</div>
+                  <div className="text-[11px] uppercase tracking-[0.14em] text-muted mt-0.5">
+                    Verified Portal
+                  </div>
+                </div>
+                <div className="border-l border-hairline pl-4">
+                  <div className="font-serif text-2xl text-burgundy">Direct</div>
+                  <div className="text-[11px] uppercase tracking-[0.14em] text-muted mt-0.5">
+                    Stewardship
+                  </div>
+                </div>
               </div>
             </div>
 

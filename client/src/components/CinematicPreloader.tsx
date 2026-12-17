@@ -146,11 +146,16 @@ export function CinematicPreloader({ onComplete }: { onComplete: () => void }) {
           Financial Clarity. Business Confidence.
         </p>
 
-        <div className="mt-10 w-52 overflow-hidden rounded-full bg-taupe/40 h-[2px]">
-          <div
-            className="h-full bg-burgundy transition-all duration-500 ease-out"
-            style={{ width: `${progress}%` }}
-          />
+        <div className="mt-10 flex flex-col items-center gap-2.5">
+          <div className="w-56 overflow-hidden rounded-full bg-taupe/40 h-[2px]">
+            <div
+              className="h-full bg-burgundy transition-all duration-500 ease-out"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <span className="tabular-nums-ledger text-[11px] font-medium uppercase tracking-[0.22em] text-muted">
+            {progress}% &bull; Karamsad, Gujarat
+          </span>
         </div>
       </div>
 
