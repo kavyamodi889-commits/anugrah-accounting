@@ -47,7 +47,7 @@ router.get('/services/:slug', async (req, res, next) => {
   }
 });
 
-router.get('/feedback', async (_req, res, next) => {
+router.get('/feedback', async (_req, res) => {
   try {
     const rows = await prisma.testimonial.findMany({
       where: { isPublished: true },
@@ -65,7 +65,8 @@ router.get('/feedback', async (_req, res, next) => {
       })),
     });
   } catch (err) {
-    next(err);
+    console.warn('Public feedback fallback (DB unavailable):', (err as Error).message);
+    res.json({ feedbacks: [] });
   }
 });
 
@@ -104,7 +105,7 @@ router.post('/feedback', requireAuth, validateBody(feedbackSchema), async (req, 
   }
 });
 
-router.get('/faqs', async (_req, res, next) => {
+router.get('/faqs', async (_req, res) => {
   try {
     const faqs = await prisma.faq.findMany({
       where: { isActive: true },
@@ -112,7 +113,8 @@ router.get('/faqs', async (_req, res, next) => {
     });
     res.json({ faqs });
   } catch (err) {
-    next(err);
+    console.warn('Public FAQs fallback (DB unavailable):', (err as Error).message);
+    res.json({ faqs: [] });
   }
 });
 

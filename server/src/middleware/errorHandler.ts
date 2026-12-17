@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { Prisma } from '@prisma/client';
 import { ZodError } from 'zod';
 
 export class AppError extends Error {
@@ -35,6 +36,33 @@ export function errorHandler(
       })),
     });
     return;
+  }
+
+  if (err instanceof Prisma.PrismaClientInitializationError) {
+    console.error('Prisma initialization error:', err.message);
+    res.status(503).json({
+      error: 'Database connection failed. Please check DATABASE_URL in server/.env and ensure PostgreSQL is running.',
+      code: 'DB_CONNECTION_FAILED',
+    });
+    return;
+  }
+
+  if (err instanceof Prisma.PrismaClientKnownRequestError) {
+    if (err.code === 'P2002') {
+      res.status(409).json({
+        error: 'A record with this value already exists.',
+        code: 'DUPLICATE_RECORD',
+      });
+      return;
+    }
+    if (err.code === 'P2021' || err.code === 'P2022') {
+      console.error('Prisma schema mismatch:', err.message);
+      res.status(503).json({
+        error: 'Database tables are not initialized. Run "npx prisma db push && npm run prisma:seed" in server/.',
+        code: 'DB_NOT_INITIALIZED',
+      });
+      return;
+    }
   }
 
   console.error('Unhandled server error:', err);
