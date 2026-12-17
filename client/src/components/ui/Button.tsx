@@ -11,13 +11,13 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<Variant, string> = {
   primary:
-    'bg-charcoal text-ivory hover:bg-charcoal/90 border border-charcoal shadow-sm',
+    'bg-burgundy text-ivory hover:bg-burgundy-dark border border-burgundy shadow-sm',
   secondary:
-    'bg-gold text-white hover:bg-gold-dark border border-gold shadow-sm',
+    'bg-charcoal text-ivory hover:bg-charcoal/90 border border-charcoal shadow-sm',
   outline:
-    'bg-transparent text-charcoal border border-hairline hover:border-gold hover:bg-beige/60',
+    'bg-transparent text-charcoal border border-taupe hover:border-burgundy hover:bg-cream/80',
   ghost:
-    'bg-transparent text-charcoal hover:bg-beige/70 border border-transparent',
+    'bg-transparent text-charcoal hover:bg-cream border border-transparent',
 };
 
 const SIZE_CLASSES: Record<Size, string> = {
@@ -38,7 +38,7 @@ export function Button({
   return (
     <button
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gold/50 disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-burgundy/40 disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...props}
     >
       {loading && (

@@ -16,9 +16,9 @@ export function WhatsAppFloat({
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp with Anugrah Accounting"
-      className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 rounded-full border border-gold/40 bg-charcoal px-4 py-3 text-sm font-medium text-ivory shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-dark hover:text-white"
+      className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 rounded-full border border-burgundy/20 bg-burgundy px-4 py-3 text-sm font-medium text-ivory shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-burgundy-dark"
     >
-      <MessageCircle className="h-5 w-5 text-gold" />
+      <MessageCircle className="h-5 w-5 text-rose" />
       <span className="hidden sm:inline">WhatsApp Us</span>
     </a>
   );

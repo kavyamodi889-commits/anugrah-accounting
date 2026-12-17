@@ -1,17 +1,18 @@
 import React from 'react';
 
-type BadgeTone = 'gold' | 'sage' | 'lavender' | 'charcoal' | 'neutral';
+type BadgeTone = 'gold' | 'burgundy' | 'sage' | 'lavender' | 'charcoal' | 'neutral';
 
 const TONE_MAP: Record<BadgeTone, string> = {
-  gold: 'bg-champagne/80 text-charcoal border-gold/40',
+  burgundy: 'bg-burgundy/10 text-burgundy border-burgundy/25',
+  gold: 'bg-cream text-burgundy border-taupe/60',
   sage: 'bg-sage/15 text-charcoal border-sage/40',
-  lavender: 'bg-lavender/20 text-charcoal border-lavender/40',
+  lavender: 'bg-bluegrey/25 text-charcoal border-bluegrey/60',
   charcoal: 'bg-charcoal text-ivory border-charcoal',
-  neutral: 'bg-beige text-muted border-hairline',
+  neutral: 'bg-cream text-muted border-hairline',
 };
 
 export function Badge({
-  tone = 'gold',
+  tone = 'burgundy',
   className = '',
   children,
 }: {

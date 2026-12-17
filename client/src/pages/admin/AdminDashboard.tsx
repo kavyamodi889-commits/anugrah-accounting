@@ -73,7 +73,7 @@ export default function AdminDashboard() {
                 <XAxis dataKey="status" tick={{ fontSize: 11, fill: '#77717A' }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#77717A' }} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#C6A66B" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="count" fill="#542B38" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

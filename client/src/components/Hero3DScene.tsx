@@ -20,71 +20,71 @@ class WebGLErrorBoundary extends Component<
   }
 }
 
-function FinancialSculpture({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
+function ArchitecturalWorld({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
   const groupRef = useRef<THREE.Group>(null);
-  const outerRingRef = useRef<THREE.Mesh>(null);
-  const innerRingRef = useRef<THREE.Mesh>(null);
+  const ringRef = useRef<THREE.Mesh>(null);
 
   useFrame((state, delta) => {
     const t = state.clock.getElapsedTime();
     if (groupRef.current) {
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
-        mouse.current.x * 0.35 + t * 0.12,
+        mouse.current.x * 0.35 + t * 0.1,
         0.05
       );
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
-        mouse.current.y * 0.18,
+        mouse.current.y * 0.15,
         0.05
       );
     }
-    if (outerRingRef.current) {
-      outerRingRef.current.rotation.z += delta * 0.15;
-    }
-    if (innerRingRef.current) {
-      innerRingRef.current.rotation.x -= delta * 0.18;
+    if (ringRef.current) {
+      ringRef.current.rotation.z += delta * 0.12;
     }
   });
 
   return (
-    <Float speed={1.6} rotationIntensity={0.25} floatIntensity={0.45}>
+    <Float speed={1.4} rotationIntensity={0.2} floatIntensity={0.4}>
       <group ref={groupRef}>
-        {/* Outer Champagne Gold Ring */}
-        <mesh ref={outerRingRef} rotation={[Math.PI / 5, 0, 0]} castShadow>
-          <torusGeometry args={[1.65, 0.045, 24, 96]} />
-          <meshStandardMaterial color="#C6A66B" metalness={0.85} roughness={0.22} />
+        {/* Deep Burgundy Architectural Arch Ring */}
+        <mesh ref={ringRef} rotation={[Math.PI / 5, 0.2, 0]} castShadow>
+          <torusGeometry args={[1.65, 0.055, 24, 96]} />
+          <meshStandardMaterial color="#542B38" metalness={0.45} roughness={0.32} />
         </mesh>
 
-        {/* Inner Architectural Ring */}
-        <mesh ref={innerRingRef} rotation={[-Math.PI / 3, Math.PI / 4, 0]} castShadow>
-          <torusGeometry args={[1.25, 0.03, 20, 80]} />
-          <meshStandardMaterial color="#A8894F" metalness={0.8} roughness={0.28} />
+        {/* Soft Taupe Secondary Ring */}
+        <mesh rotation={[-Math.PI / 3, Math.PI / 4, 0]} castShadow>
+          <torusGeometry args={[1.3, 0.025, 20, 80]} />
+          <meshStandardMaterial color="#C7BCAF" metalness={0.35} roughness={0.45} />
         </mesh>
 
-        {/* Central Faceted Gold Core */}
-        <mesh position={[0, 0.15, 0]} castShadow>
-          <octahedronGeometry args={[0.52, 0]} />
-          <meshStandardMaterial color="#D8BE8D" metalness={0.9} roughness={0.18} />
+        {/* Central Frosted Ledger Planes */}
+        <mesh position={[0, 0.2, -0.15]} rotation={[0.1, -0.25, 0]} castShadow>
+          <boxGeometry args={[1.35, 1.75, 0.06]} />
+          <meshStandardMaterial color="#EEE8DE" metalness={0.1} roughness={0.55} />
+        </mesh>
+        <mesh position={[0.25, 0.05, 0.12]} rotation={[-0.08, 0.2, 0]} castShadow>
+          <boxGeometry args={[1.15, 1.5, 0.05]} />
+          <meshStandardMaterial color="#FFFFFF" metalness={0.05} roughness={0.45} />
         </mesh>
 
-        {/* Ascending Financial Pillars (Ivory & Champagne) */}
+        {/* Ascending Financial Columns (Champagne, Sage, Burgundy, Charcoal) */}
         {[
-          { x: -0.68, h: 0.55, color: '#E9E1D5' },
-          { x: -0.25, h: 0.85, color: '#F0ECE5' },
-          { x: 0.25, h: 1.1, color: '#C6A66B' },
-          { x: 0.68, h: 1.4, color: '#29252D' },
+          { x: -0.62, h: 0.55, color: '#B8C8D2' },
+          { x: -0.2, h: 0.85, color: '#89947D' },
+          { x: 0.22, h: 1.15, color: '#C6AA83' },
+          { x: 0.64, h: 1.45, color: '#542B38' },
         ].map((bar, i) => (
-          <mesh key={i} position={[bar.x, -1.1 + bar.h / 2, 0.35]} castShadow>
+          <mesh key={i} position={[bar.x, -1.05 + bar.h / 2, 0.45]} castShadow>
             <boxGeometry args={[0.2, bar.h, 0.2]} />
-            <meshStandardMaterial color={bar.color} metalness={0.25} roughness={0.35} />
+            <meshStandardMaterial color={bar.color} metalness={0.22} roughness={0.38} />
           </mesh>
         ))}
 
-        {/* Subtle Base Ledger Disc */}
-        <mesh position={[0, -1.18, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <cylinderGeometry args={[1.35, 1.45, 0.06, 64]} />
-          <meshStandardMaterial color="#F0ECE5" metalness={0.1} roughness={0.6} />
+        {/* Studio Pedestal */}
+        <mesh position={[0, -1.14, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+          <cylinderGeometry args={[1.45, 1.55, 0.06, 64]} />
+          <meshStandardMaterial color="#EEE8DE" metalness={0.05} roughness={0.7} />
         </mesh>
       </group>
     </Float>
@@ -93,17 +93,15 @@ function FinancialSculpture({ mouse }: { mouse: React.MutableRefObject<{ x: numb
 
 function StaticHeroFallback() {
   return (
-    <div className="relative flex h-[380px] md:h-[460px] w-full items-center justify-center rounded-3xl border border-hairline bg-gradient-to-br from-white via-ivory to-champagne/40 p-8 luxury-shadow">
+    <div className="relative flex h-[380px] md:h-[460px] w-full items-center justify-center rounded-3xl border border-hairline bg-cream/80 p-8">
       <div className="text-center">
-        <div className="mx-auto mb-5 flex h-24 w-24 items-center justify-center rounded-full border border-gold/40 bg-white shadow-sm">
-          <svg viewBox="0 0 36 36" className="h-12 w-12 text-gold-dark" fill="none">
-            <path d="M18 4L30 28H24.5L18 14.5L11.5 28H6L18 4Z" fill="currentColor" />
-            <path d="M12.5 22.5H23.5" stroke="#29252D" strokeWidth="2" strokeLinecap="round" />
+        <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-burgundy text-ivory shadow-md">
+          <svg viewBox="0 0 36 36" className="h-10 w-10" fill="none">
+            <path d="M18 5L29 28H24L18 15L12 28H7L18 5Z" fill="currentColor" />
+            <path d="M12.5 22.5H23.5" stroke="#C6AA83" strokeWidth="2" strokeLinecap="round" />
           </svg>
         </div>
-        <p className="font-editorial text-xl italic text-charcoal">
-          Precision &bull; Integrity &bull; Growth
-        </p>
+        <p className="font-serif text-2xl text-charcoal">Financial Clarity. Business Confidence.</p>
         <p className="mt-1 text-xs uppercase tracking-[0.2em] text-muted">
           Anugrah Financial Architecture
         </p>
@@ -124,9 +122,7 @@ export function Hero3DScene() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  if (reducedMotion) {
-    return <StaticHeroFallback />;
-  }
+  if (reducedMotion) return <StaticHeroFallback />;
 
   return (
     <WebGLErrorBoundary fallback={<StaticHeroFallback />}>
@@ -145,15 +141,15 @@ export function Hero3DScene() {
         <Canvas
           shadows
           dpr={[1, 2]}
-          camera={{ position: [0, 0.4, 5.2], fov: 42 }}
+          camera={{ position: [0, 0.35, 5.2], fov: 42 }}
           gl={{ antialias: true, alpha: true }}
         >
-          <ambientLight intensity={0.85} />
-          <directionalLight position={[5, 8, 5]} intensity={1.4} color="#FFF8EB" castShadow />
-          <pointLight position={[-4, 2, -2]} intensity={0.6} color="#C6A66B" />
+          <ambientLight intensity={0.9} />
+          <directionalLight position={[5, 8, 5]} intensity={1.35} color="#FFFBF4" castShadow />
+          <pointLight position={[-4, 2, -2]} intensity={0.55} color="#D8BFC0" />
           <Suspense fallback={null}>
-            <FinancialSculpture mouse={mouse} />
-            <ContactShadows position={[0, -1.65, 0]} opacity={0.22} scale={7} blur={2.4} />
+            <ArchitecturalWorld mouse={mouse} />
+            <ContactShadows position={[0, -1.6, 0]} opacity={0.2} scale={7} blur={2.4} />
           </Suspense>
         </Canvas>
       </div>

@@ -10,16 +10,14 @@ import {
   Factory,
   ShieldCheck,
   ArrowRight,
-  ChevronDown,
+  Plus,
   Phone,
   Mail,
   MapPin,
   Clock,
   Star,
   CheckCircle2,
-  Building2,
-  Briefcase,
-  UserCheck,
+  MessageCircle,
 } from 'lucide-react';
 
 import { CinematicPreloader } from '../components/CinematicPreloader';
@@ -48,20 +46,24 @@ const SERVICES = [
     slug: 'accounting-and-bookkeeping',
     tag: 'Compliance',
     title: 'Accounting & Bookkeeping',
-    desc: 'Structured bookkeeping, ledger reconciliation, payroll, and financial statements for businesses.',
+    desc: 'Structured day-to-day bookkeeping, ledger reconciliation, payroll, and periodic financial statements for businesses.',
     icon: Calculator,
     category: 'compliance',
     path: '/services/accounting',
+    span: 'lg:col-span-6',
+    surface: 'bg-white',
   },
   {
     key: 'income-tax',
     slug: 'income-tax-return-filing',
     tag: 'Taxation',
     title: 'Income Tax Return Filing',
-    desc: 'Accurate ITR computation and timely filing for individuals, professionals, firms, and corporates.',
+    desc: 'Accurate ITR computation, deduction review, and timely filing for individuals, professionals, firms, and corporates.',
     icon: FileText,
     category: 'tax',
     path: '/services/income-tax',
+    span: 'lg:col-span-6',
+    surface: 'bg-cream',
   },
   {
     key: 'gst-registration',
@@ -72,63 +74,83 @@ const SERVICES = [
     icon: BadgeCheck,
     category: 'registration',
     path: '/services/gst-registration',
+    span: 'lg:col-span-4',
+    surface: 'bg-white',
   },
   {
     key: 'gst-returns',
     slug: 'gst-return-filing',
     tag: 'Taxation',
     title: 'GST Return Filing',
-    desc: 'Monthly, quarterly, and annual GSTR-1, GSTR-3B, and ITC reconciliation services.',
+    desc: 'Monthly, quarterly, and annual GSTR-1, GSTR-3B, and ITC reconciliation.',
     icon: Receipt,
     category: 'tax',
     path: '/services/gst-returns',
+    span: 'lg:col-span-4',
+    surface: 'bg-bluegrey/20',
   },
   {
     key: 'cma',
     slug: 'cma-data-preparation',
     tag: 'Advisory',
     title: 'CMA Data Preparation',
-    desc: 'Credit Monitoring Arrangement reports, ratio analysis, and projections for bank financing.',
+    desc: 'Credit Monitoring Arrangement reports and projections for bank financing.',
     icon: TrendingUp,
     category: 'compliance',
     path: '/services/cma',
+    span: 'lg:col-span-4',
+    surface: 'bg-white',
   },
   {
     key: 'fssai',
     slug: 'fssai-registration-and-licensing',
     tag: 'Registration',
-    title: 'FSSAI Food Licence',
-    desc: 'Basic, State, and Central FSSAI food licence registration for restaurants & food businesses.',
+    title: 'FSSAI Registration',
+    desc: 'Basic, State, and Central FSSAI food licence registration for food businesses.',
     icon: Utensils,
     category: 'registration',
     path: '/services/fssai',
+    span: 'lg:col-span-4',
+    surface: 'bg-cream',
   },
   {
     key: 'msme',
     slug: 'msme-registration',
     tag: 'Registration',
-    title: 'MSME / Udyam Registration',
-    desc: 'Official Udyam registration for Micro, Small, and Medium Enterprises across India.',
+    title: 'MSME Registration',
+    desc: 'Official Udyam registration for Micro, Small, and Medium Enterprises.',
     icon: Factory,
     category: 'registration',
     path: '/services/msme',
+    span: 'lg:col-span-4',
+    surface: 'bg-white',
   },
   {
     key: 'tax-planning',
     slug: 'business-and-statutory-compliance',
-    tag: 'Taxation',
-    title: 'Tax Planning & Compliance',
-    desc: 'Proactive tax-saving advisory, investment planning, and statutory compliance support.',
+    tag: 'Compliance',
+    title: 'Business Compliance',
+    desc: 'Proactive tax planning, investment structuring, and statutory compliance.',
     icon: ShieldCheck,
-    category: 'tax',
+    category: 'compliance',
     path: '/services/tax-planning',
+    span: 'lg:col-span-4',
+    surface: 'bg-white',
   },
+];
+
+const HOW_IT_WORKS = [
+  { step: '01', title: 'Choose Your Service', desc: 'Select the tax, registration, or accounting service you need.' },
+  { step: '02', title: 'Share Your Requirements', desc: 'Provide basic business or personal filing details online.' },
+  { step: '03', title: 'Submit Required Documents', desc: 'Upload supporting PDFs or images securely in your portal.' },
+  { step: '04', title: 'Get Professional Assistance', desc: 'Our team prepares, reconciles, and files accurately.' },
+  { step: '05', title: 'Track Your Service', desc: 'Monitor live status updates, certificates, and notifications.' },
 ];
 
 const FAQS = [
   {
     q: 'How do I submit a service enquiry or application?',
-    a: 'Select any service above, sign in or register on the Client Portal, and submit your details and supporting documents directly through our guided forms.',
+    a: 'Select any service above, sign in or register on the Client Portal with email OTP verification, and submit your details and supporting documents directly.',
   },
   {
     q: 'Do you provide ongoing support after registration or filing?',
@@ -217,22 +239,24 @@ export default function HomePage() {
       <CinematicPreloader onComplete={() => setIntroDone(true)} />
       <LuxuryNavbar />
 
-      {/* 1. Starloom-inspired Studio 3D Hero */}
+      {/* 1. Asymmetrical Editorial 3D Hero */}
       <section id="home" className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <span className="inline-flex items-center rounded-full bg-beige px-3.5 py-1 text-xs font-medium text-charcoal ring-1 ring-inset ring-hairline mb-5">
-                Anugrah Accounting Service &mdash; Karamsad, Gujarat
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 rounded-full bg-cream px-3.5 py-1 text-xs font-medium text-burgundy ring-1 ring-inset ring-taupe/50 mb-6">
+                <span className="h-1.5 w-1.5 rounded-full bg-sage" />
+                Karamsad, Gujarat &middot; Accounting &amp; Tax Advisory
               </span>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.6rem] font-semibold tracking-[-0.03em] leading-[1.08] text-charcoal">
-                Clarity in Numbers. Confidence in Business.
+              <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] font-normal tracking-[-0.025em] leading-[1.05] text-charcoal">
+                Financial Clarity. <br className="hidden sm:inline" />
+                <span className="italic text-burgundy">Business Confidence.</span>
               </h1>
-              <p className="mt-6 max-w-[52ch] text-base sm:text-lg leading-relaxed text-muted">
-                Professional accounting, taxation, and statutory compliance solutions
-                designed to simplify your financial journey and support sustainable growth.
+              <p className="mt-6 max-w-[50ch] text-base sm:text-lg leading-relaxed text-muted">
+                Thoughtful accounting, taxation, and compliance solutions for individuals
+                and businesses—crafted with personal accountability.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a href="#services" className="no-underline">
                   <Button variant="primary" size="lg">
                     Explore Our Services
@@ -247,87 +271,97 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-5">
               <Hero3DScene />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. About Section */}
-      <section id="about" className="border-y border-hairline bg-white py-20 md:py-24">
+      {/* 2. Trust & Company Introduction (Soft Cream + Deep Burgundy Statement) */}
+      <section id="about" className="border-y border-hairline bg-cream py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <SectionHeader
-                align="left"
-                title="Dedicated Financial Stewardship for Modern Enterprises"
-                subtitle="Led by Mayur Patel in Karamsad, Gujarat, Anugrah Accounting Service delivers dependable tax, accounting, and compliance guidance with personal attention."
-              />
-              <p className="max-w-[65ch] text-base text-muted leading-relaxed">
-                Whether you are an individual filing your Income Tax Return, a food entrepreneur
-                securing an FSSAI licence, or an established enterprise managing GST filings and
-                bank CMA reports, we bring clarity and discipline to every engagement.
-              </p>
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-hairline pt-6">
+          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7 flex flex-col justify-between bg-white rounded-3xl p-8 md:p-11 ring-1 ring-inset ring-hairline">
+              <div>
+                <SectionHeader
+                  align="left"
+                  title="Stewardship Built on Accuracy &amp; Trust"
+                  subtitle="Led by Mayur Patel in Karamsad, Gujarat, Anugrah Accounting Service supports individuals, families, and enterprises across taxation, registration, and compliance."
+                />
+                <p className="max-w-[62ch] text-base text-muted leading-relaxed">
+                  From annual Income Tax Returns and new GST or Udyam registrations to monthly
+                  bookkeeping and bank CMA reports, every engagement is handled directly with
+                  transparent checklists and portal tracking.
+                </p>
+              </div>
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 border-t border-hairline pt-6">
                 {[
-                  'Transparent & Structured Process',
-                  'Dedicated Client Portal Tracking',
-                  'Direct Phone & WhatsApp Support',
+                  'Direct Personal Accountability',
+                  'Structured Portal Tracking',
+                  'Prompt Phone & WhatsApp Support',
                   'Timely Statutory Compliance',
                 ].map((point) => (
                   <div key={point} className="flex items-center gap-2.5 text-sm font-medium text-charcoal">
-                    <CheckCircle2 className="h-4 w-4 text-gold-dark shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-sage shrink-0" />
                     <span>{point}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <Card tone="ivory" className="lg:col-span-5">
-              <blockquote className="font-editorial text-2xl italic text-charcoal leading-snug m-0">
-                &ldquo;A hope for every family to be secured and wealthy through disciplined
-                financial compliance and trusted advisory.&rdquo;
-              </blockquote>
-              <div className="mt-6 border-t border-hairline pt-4 flex items-center justify-between">
+            <Card tone="burgundy" className="lg:col-span-5 flex flex-col justify-between p-8 md:p-11">
+              <div>
+                <span className="text-xs uppercase tracking-[0.18em] text-rose">
+                  Our Guiding Purpose
+                </span>
+                <blockquote className="font-serif text-3xl sm:text-[2.1rem] italic text-ivory leading-[1.2] mt-4 mb-0">
+                  &ldquo;A hope for every family to be secured and wealthy through disciplined
+                  financial compliance.&rdquo;
+                </blockquote>
+              </div>
+              <div className="mt-8 border-t border-white/15 pt-5 flex items-center justify-between">
                 <div>
-                  <div className="font-serif font-semibold text-charcoal">Mayur Patel</div>
-                  <div className="text-xs text-muted">
-                    Anugrah Accounting Service, Karamsad
+                  <div className="font-medium text-ivory">Mayur Patel</div>
+                  <div className="text-xs text-rose/90">
+                    Anugrah Accounting Service &bull; Karamsad
                   </div>
                 </div>
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-charcoal ring-1 ring-inset ring-hairline">
-                  Client-First
-                </span>
+                <Link
+                  to="/about"
+                  className="text-xs font-medium text-ivory underline decoration-rose/60 underline-offset-4 hover:decoration-ivory"
+                >
+                  Our Story
+                </Link>
               </div>
             </Card>
           </div>
         </div>
       </section>
 
-      {/* 3. Main Services (Starloom-style ring-1 rounded-3xl studio cards) */}
+      {/* 3. Asymmetric Bento Service Showcase */}
       <section id="services" className="py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            title="Comprehensive Accounting &amp; Tax Services"
-            subtitle="Select a service to review eligibility and required documents, or begin your online application."
+            title="Specialized Accounting &amp; Tax Services"
+            subtitle="Explore our core practice areas or begin an online application through your client portal."
           />
 
           <div className="mb-10 flex flex-wrap justify-center gap-2">
             {[
               { key: 'all', label: 'All Services' },
-              { key: 'tax', label: 'Tax Services' },
+              { key: 'tax', label: 'Taxation' },
               { key: 'registration', label: 'Registrations' },
-              { key: 'compliance', label: 'Accounting & Compliance' },
+              { key: 'compliance', label: 'Compliance & Advisory' },
             ].map((tab) => (
               <button
                 key={tab.key}
                 type="button"
                 onClick={() => setActiveCategory(tab.key)}
-                className={`rounded-full px-4 py-1.5 text-sm tracking-[-0.005em] transition-colors duration-200 ${
+                className={`rounded-full px-4 py-1.5 text-sm transition-colors duration-200 ${
                   activeCategory === tab.key
-                    ? 'bg-charcoal text-ivory'
-                    : 'bg-white text-muted ring-1 ring-inset ring-hairline hover:bg-beige hover:text-charcoal'
+                    ? 'bg-burgundy text-ivory'
+                    : 'bg-white text-muted ring-1 ring-inset ring-hairline hover:bg-cream hover:text-charcoal'
                 }`}
               >
                 {tab.label}
@@ -335,126 +369,95 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
             {filteredServices.map((srv, idx) => {
               const Icon = srv.icon;
+              const colSpan = activeCategory === 'all' ? srv.span : 'lg:col-span-4';
               return (
-                <Card key={srv.key} hoverable tone="white" className="flex flex-col justify-between p-7">
+                <div
+                  key={srv.key}
+                  className={`${colSpan} flex flex-col justify-between rounded-3xl ${srv.surface} p-7 md:p-8 ring-1 ring-inset ring-hairline transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:ring-burgundy/40 hover:shadow-[0_18px_40px_-14px_rgba(37,39,42,0.08)]`}
+                >
                   <div>
                     <div className="mb-5 flex items-center justify-between gap-3">
-                      <span className="rounded-full bg-beige px-3 py-1 text-xs font-medium text-charcoal ring-1 ring-inset ring-hairline">
+                      <span className="rounded-full bg-ivory px-3 py-1 text-xs font-medium text-charcoal ring-1 ring-inset ring-hairline">
                         #{String(idx + 1).padStart(2, '0')}
                       </span>
-                      <span className="text-xs text-muted">{srv.tag}</span>
+                      <span className="text-xs font-medium text-sage">{srv.tag}</span>
                     </div>
-                    <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-ivory text-gold-dark ring-1 ring-inset ring-hairline">
+                    <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-ivory text-burgundy ring-1 ring-inset ring-hairline">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="font-serif text-xl font-semibold tracking-[-0.02em] text-charcoal">
-                      {srv.title}
-                    </h3>
-                    <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">{srv.desc}</p>
+                    <h3 className="font-serif text-2xl font-normal text-charcoal">{srv.title}</h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-muted">{srv.desc}</p>
                   </div>
                   <div className="mt-6 flex items-center justify-between pt-4 border-t border-hairline/70">
                     <Link
                       to={`/services/info/${srv.slug}`}
-                      className="text-sm font-medium text-charcoal underline decoration-hairline underline-offset-4 hover:decoration-charcoal"
+                      className="text-sm font-medium text-charcoal underline decoration-taupe underline-offset-4 hover:decoration-burgundy hover:text-burgundy"
                     >
-                      Details
+                      Learn More
                     </Link>
                     <button
                       type="button"
                       onClick={() => handleApply(srv.path)}
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal transition-colors hover:text-gold-dark"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-burgundy transition-colors hover:text-burgundy-dark"
                     >
                       Apply <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                </Card>
+                </div>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* 4. Working Process & Client Segments */}
-      <section id="process" className="border-y border-hairline bg-beige/60 py-20 md:py-24">
+      {/* 4. How It Works (5-Step Sequence) */}
+      <section id="process" className="border-y border-hairline bg-white py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            title="A Clear 4-Step Engagement Process"
-            subtitle="From initial consultation to final filing, every stage is tracked in your client portal."
+            title="How Our Engagement Works"
+            subtitle="Five transparent stages from initial selection to verified completion."
           />
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {[
-              { step: '01', title: 'Consultation', desc: 'Share your requirements online, by phone, or at our Karamsad office.' },
-              { step: '02', title: 'Document Review', desc: 'Upload required documents securely through your client portal.' },
-              { step: '03', title: 'Preparation & Filing', desc: 'Our team prepares, reconciles, and submits accurate filings.' },
-              { step: '04', title: 'Delivery & Support', desc: 'Receive certificates and ongoing compliance guidance.' },
-            ].map((item) => (
-              <Card key={item.step} tone="white" className="p-7">
-                <span className="rounded-full bg-beige px-3 py-1 text-xs font-medium text-charcoal ring-1 ring-inset ring-hairline">
-                  Step {item.step}
-                </span>
-                <h4 className="mt-4 font-serif text-lg font-semibold text-charcoal">{item.title}</h4>
-                <p className="mt-2 text-sm text-muted leading-relaxed mb-0">{item.desc}</p>
-              </Card>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {HOW_IT_WORKS.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-3xl bg-ivory/70 p-6 ring-1 ring-inset ring-hairline flex flex-col justify-between"
+              >
+                <div>
+                  <span className="inline-block rounded-full bg-burgundy/10 px-3 py-1 text-xs font-semibold text-burgundy">
+                    {item.step}
+                  </span>
+                  <h4 className="mt-4 font-serif text-xl font-normal text-charcoal">{item.title}</h4>
+                  <p className="mt-2 text-sm text-muted leading-relaxed mb-0">{item.desc}</p>
+                </div>
+              </div>
             ))}
-          </div>
-
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {[
-              {
-                icon: UserCheck,
-                title: 'Individuals & Salaried',
-                desc: 'Income Tax Return filing, deduction review, and personal tax planning.',
-              },
-              {
-                icon: Briefcase,
-                title: 'Startups & MSMEs',
-                desc: 'Udyam registration, GST registration, FSSAI licensing, and bookkeeping.',
-              },
-              {
-                icon: Building2,
-                title: 'Established Enterprises',
-                desc: 'Monthly GST returns, CMA loan projections, and statutory compliance.',
-              },
-            ].map((sol) => {
-              const Icon = sol.icon;
-              return (
-                <Card key={sol.title} tone="ivory" className="p-6 flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-inset ring-hairline text-gold-dark">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-lg font-semibold text-charcoal">{sol.title}</h4>
-                    <p className="mt-1 text-sm text-muted mb-0">{sol.desc}</p>
-                  </div>
-                </Card>
-              );
-            })}
           </div>
         </div>
       </section>
 
       {/* 5. Genuine Testimonials */}
       {feedbacks.length > 0 && (
-        <section className="bg-white py-20 md:py-24 border-b border-hairline">
+        <section className="bg-cream py-20 md:py-24 border-b border-hairline">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeader
-              title="Trusted by Businesses &amp; Families"
-              subtitle="Verified feedback published by our clients."
+              title="Client Perspectives"
+              subtitle="Genuine feedback published by businesses and individuals we serve."
             />
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {feedbacks.slice(0, 6).map((fb) => (
-                <Card key={fb.id} tone="ivory" className="flex flex-col justify-between p-7">
+                <Card key={fb.id} tone="white" className="flex flex-col justify-between p-7">
                   <div>
-                    <div className="mb-3 flex gap-1 text-gold">
+                    <div className="mb-3 flex gap-1 text-burgundy">
                       {Array.from({ length: fb.rating }).map((_, idx) => (
                         <Star key={idx} className="h-4 w-4 fill-current" />
                       ))}
                     </div>
-                    <p className="text-sm leading-relaxed text-charcoal/90">
+                    <p className="text-sm leading-relaxed text-charcoal">
                       &ldquo;{fb.feedback_text}&rdquo;
                     </p>
                   </div>
@@ -471,41 +474,71 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 6. FAQ Section */}
+      {/* 6. Starloom-Style Rotating-+ FAQ Accordion */}
       <section id="faq" className="py-20 md:py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <SectionHeader title="Frequently Asked Questions" />
-          <div className="space-y-3">
-            {FAQS.map((item, idx) => (
-              <div
-                key={item.q}
-                className="rounded-2xl bg-white px-6 py-5 ring-1 ring-inset ring-hairline"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="flex w-full items-center justify-between text-left font-serif text-base font-semibold text-charcoal"
-                >
-                  <span>{item.q}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 text-gold-dark transition-transform ${
-                      openFaq === idx ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                {openFaq === idx && (
-                  <p className="mt-3 border-t border-hairline pt-3 text-sm leading-relaxed text-muted mb-0">
-                    {item.a}
-                  </p>
-                )}
-              </div>
-            ))}
+          <div className="divide-y divide-hairline border-y border-hairline">
+            {FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.q} className="py-1">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="flex w-full items-center justify-between gap-6 py-5 text-left text-lg font-medium tracking-[-0.015em] text-charcoal"
+                  >
+                    <span>{item.q}</span>
+                    <Plus
+                      className={`h-4 w-4 shrink-0 text-burgundy transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isOpen ? 'rotate-45' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <p className="pb-5 pr-10 text-base leading-relaxed text-muted mb-0">
+                      {item.a}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 7. Contact & Consultation Section */}
-      <section id="contact" className="border-t border-hairline bg-white py-20 md:py-24">
+      {/* 7. Deep Burgundy Final Consultation CTA Band */}
+      <section className="bg-burgundy text-ivory py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="font-serif text-4xl sm:text-5xl font-normal text-ivory">
+            Ready for Clearer Financial Compliance?
+          </h2>
+          <p className="mt-4 text-base sm:text-lg text-rose max-w-xl mx-auto">
+            Schedule a consultation or message our Karamsad office directly on WhatsApp.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <a href="#contact" className="no-underline">
+              <Button className="bg-ivory text-burgundy hover:bg-cream border-ivory" size="lg">
+                Book a Consultation
+              </Button>
+            </a>
+            <a
+              href="https://wa.me/918000687342"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="no-underline"
+            >
+              <Button className="bg-transparent text-ivory border border-rose/50 hover:bg-white/10" size="lg">
+                <MessageCircle className="h-4 w-4" />
+                Chat on WhatsApp
+              </Button>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Contact Section */}
+      <section id="contact" className="bg-white py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             title="Visit Our Office or Send an Enquiry"
@@ -516,32 +549,32 @@ export default function HomePage() {
             <div className="lg:col-span-5 space-y-6">
               <Card tone="ivory" className="p-7 space-y-5">
                 <div className="flex items-start gap-3.5">
-                  <MapPin className="h-5 w-5 text-gold-dark shrink-0 mt-0.5" />
+                  <MapPin className="h-5 w-5 text-burgundy shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-serif text-base font-semibold">Office Address</h4>
+                    <h4 className="font-serif text-lg font-normal">Office Address</h4>
                     <p className="text-sm text-muted mb-0">
                       Opp. Tirupati Petroleum, Anand Sojitra Road, Karamsad, Gujarat - 388325
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3.5">
-                  <Phone className="h-5 w-5 text-gold-dark shrink-0 mt-0.5" />
+                  <Phone className="h-5 w-5 text-burgundy shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-serif text-base font-semibold">Phone &amp; WhatsApp</h4>
+                    <h4 className="font-serif text-lg font-normal">Phone &amp; WhatsApp</h4>
                     <p className="text-sm text-muted mb-0">Mayur Patel: +91 80006 87342</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3.5">
-                  <Mail className="h-5 w-5 text-gold-dark shrink-0 mt-0.5" />
+                  <Mail className="h-5 w-5 text-burgundy shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-serif text-base font-semibold">Email</h4>
+                    <h4 className="font-serif text-lg font-normal">Email</h4>
                     <p className="text-sm text-muted mb-0">anugrah0369@gmail.com</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3.5">
-                  <Clock className="h-5 w-5 text-gold-dark shrink-0 mt-0.5" />
+                  <Clock className="h-5 w-5 text-burgundy shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-serif text-base font-semibold">Office Hours</h4>
+                    <h4 className="font-serif text-lg font-normal">Office Hours</h4>
                     <p className="text-sm text-muted mb-0">Monday – Saturday: 10:00 AM – 6:00 PM</p>
                   </div>
                 </div>
@@ -559,7 +592,7 @@ export default function HomePage() {
 
             <div className="lg:col-span-7">
               <Card tone="ivory" className="p-7 md:p-10">
-                <h3 className="font-serif text-2xl font-semibold text-charcoal mb-6">
+                <h3 className="font-serif text-2xl font-normal text-charcoal mb-6">
                   Send a Message or Request Consultation
                 </h3>
 
@@ -618,7 +651,7 @@ export default function HomePage() {
                         onChange={(e) =>
                           setContactForm({ ...contactForm, service_interest: e.target.value })
                         }
-                        className="w-full rounded-xl border border-hairline bg-white px-4 py-3 text-sm text-charcoal focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20"
+                        className="w-full rounded-xl border border-hairline bg-white px-4 py-3 text-sm text-charcoal focus:border-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/15"
                       >
                         {SERVICES.map((s) => (
                           <option key={s.key} value={s.title}>
@@ -642,7 +675,7 @@ export default function HomePage() {
                       value={contactForm.message}
                       onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
                       required
-                      className="w-full rounded-xl border border-hairline bg-white px-4 py-3 text-sm text-charcoal focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20"
+                      className="w-full rounded-xl border border-hairline bg-white px-4 py-3 text-sm text-charcoal focus:border-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/15"
                     />
                   </div>
                   <Button type="submit" variant="primary" size="lg" loading={contactLoading} className="w-full">

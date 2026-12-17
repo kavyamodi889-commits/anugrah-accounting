@@ -58,8 +58,8 @@ export function AdminLayout({
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium no-underline transition-colors ${
                     isActive
-                      ? 'bg-charcoal text-ivory'
-                      : 'text-muted hover:bg-ivory hover:text-charcoal'
+                      ? 'bg-burgundy text-ivory'
+                      : 'text-muted hover:bg-cream hover:text-charcoal'
                   }`
                 }
               >

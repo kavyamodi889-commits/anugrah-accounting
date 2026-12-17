@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
-const SEEN_KEY = 'anugrah_intro_seen';
+const SEEN_KEY = 'anugrah_intro_seen_v3';
 
 export function CinematicPreloader({ onComplete }: { onComplete: () => void }) {
   const [visible, setVisible] = useState(true);
@@ -10,13 +10,12 @@ export function CinematicPreloader({ onComplete }: { onComplete: () => void }) {
   const emblemRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const taglineRef = useRef<HTMLParagraphElement>(null);
-  const sweepRef = useRef<HTMLDivElement>(null);
 
   const dismiss = () => {
     try {
       sessionStorage.setItem(SEEN_KEY, '1');
     } catch {
-      // ignore storage errors
+      // ignore
     }
     if (!overlayRef.current) {
       setVisible(false);
@@ -24,9 +23,9 @@ export function CinematicPreloader({ onComplete }: { onComplete: () => void }) {
       return;
     }
     gsap.to(overlayRef.current, {
-      opacity: 0,
-      duration: 0.55,
-      ease: 'power2.inOut',
+      yPercent: -100,
+      duration: 0.7,
+      ease: 'power3.inOut',
       onComplete: () => {
         setVisible(false);
         onComplete();
@@ -51,23 +50,21 @@ export function CinematicPreloader({ onComplete }: { onComplete: () => void }) {
 
     let cancelled = false;
 
-    const runIntro = async () => {
-      // Real asset readiness: fonts + DOM load
+    const runAssets = async () => {
       if (document.fonts?.ready) {
         await document.fonts.ready;
       }
-      if (!cancelled) setProgress(65);
-
+      if (!cancelled) setProgress(70);
       if (document.readyState !== 'complete') {
         await new Promise<void>((resolve) => {
           window.addEventListener('load', () => resolve(), { once: true });
-          setTimeout(resolve, 1800);
+          setTimeout(resolve, 1500);
         });
       }
       if (!cancelled) setProgress(100);
     };
 
-    runIntro();
+    runAssets();
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -77,32 +74,28 @@ export function CinematicPreloader({ onComplete }: { onComplete: () => void }) {
       });
 
       if (isReturning) {
-        // Shortened transition for returning visitors (~1.2s)
-        tl.fromTo(emblemRef.current, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45 })
-          .fromTo(titleRef.current, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, '-=0.2')
-          .to({}, { duration: 0.35 });
+        tl.fromTo(emblemRef.current, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4 })
+          .fromTo(titleRef.current, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, '-=0.2')
+          .to({}, { duration: 0.3 });
       } else {
-        // Full 5-Scene Branded Cinematic Intro (~4.4s)
-        tl.fromTo(sweepRef.current, { xPercent: -100, opacity: 0.6 }, { xPercent: 120, opacity: 0, duration: 1.4, ease: 'power2.out' })
-          .fromTo(
-            emblemRef.current,
-            { opacity: 0, scale: 0.78, rotateY: -25 },
-            { opacity: 1, scale: 1, rotateY: 0, duration: 1.1, ease: 'power3.out' },
-            '-=1.0'
-          )
+        tl.fromTo(
+          emblemRef.current,
+          { opacity: 0, scale: 0.8, rotateY: -20 },
+          { opacity: 1, scale: 1, rotateY: 0, duration: 0.95, ease: 'power3.out' }
+        )
           .fromTo(
             titleRef.current,
-            { opacity: 0, y: 20, letterSpacing: '0.32em' },
-            { opacity: 1, y: 0, letterSpacing: '0.18em', duration: 0.95, ease: 'power3.out' },
-            '-=0.45'
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' },
+            '-=0.4'
           )
           .fromTo(
             taglineRef.current,
-            { opacity: 0, y: 12 },
-            { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out' },
-            '-=0.5'
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out' },
+            '-=0.45'
           )
-          .to({}, { duration: 0.9 });
+          .to({}, { duration: 0.85 });
       }
     }, overlayRef);
 
@@ -121,63 +114,50 @@ export function CinematicPreloader({ onComplete }: { onComplete: () => void }) {
       aria-label="Anugrah Accounting Introduction"
       className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-ivory px-6 text-center"
     >
-      {/* Scene 01: Warm Champagne Radial Depth */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 45%, rgba(233,225,213,0.75) 0%, rgba(248,246,241,0.96) 62%)',
+            'radial-gradient(circle at 50% 42%, rgba(216,191,192,0.32) 0%, rgba(246,242,234,0.98) 64%)',
         }}
       />
 
-      {/* Light Sweep */}
-      <div
-        ref={sweepRef}
-        className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-gold/15 to-transparent"
-      />
-
       <div className="relative z-10 flex max-w-xl flex-col items-center">
-        {/* Scene 02: 3D Metallic Champagne Emblem */}
         <div
           ref={emblemRef}
-          className="mb-8 flex h-24 w-24 items-center justify-center rounded-2xl border border-gold/50 bg-gradient-to-br from-white via-ivory to-champagne shadow-xl"
-          style={{ perspective: '800px' }}
+          className="mb-8 flex h-24 w-24 items-center justify-center rounded-2xl bg-burgundy text-ivory shadow-xl"
         >
-          <svg viewBox="0 0 40 40" className="h-12 w-12 text-gold-dark" fill="none">
+          <svg viewBox="0 0 40 40" className="h-12 w-12" fill="none">
             <path d="M20 5L33 32H27L20 17L13 32H7L20 5Z" fill="currentColor" />
-            <path d="M13.5 25H26.5" stroke="#29252D" strokeWidth="2.2" strokeLinecap="round" />
-            <circle cx="20" cy="10.5" r="1.8" fill="#29252D" />
+            <path d="M13.5 25H26.5" stroke="#C6AA83" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
         </div>
 
-        {/* Scene 03: Typography Reveal */}
         <h1
           ref={titleRef}
-          className="font-serif text-2xl sm:text-4xl font-semibold tracking-[0.18em] text-charcoal"
+          className="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-charcoal"
         >
-          ANUGRAH ACCOUNTING
+          Anugrah Accounting
         </h1>
         <p
           ref={taglineRef}
-          className="font-editorial mt-3 text-lg sm:text-xl italic text-gold-dark"
+          className="font-editorial mt-3 text-lg sm:text-2xl italic text-burgundy"
         >
-          Clarity in Numbers. Confidence in Business.
+          Financial Clarity. Business Confidence.
         </p>
 
-        {/* Scene 04: Real Asset-Readiness Progress Bar */}
-        <div className="mt-10 w-56 overflow-hidden rounded-full bg-champagne/80 h-[2px]">
+        <div className="mt-10 w-52 overflow-hidden rounded-full bg-taupe/40 h-[2px]">
           <div
-            className="h-full bg-gold transition-all duration-500 ease-out"
+            className="h-full bg-burgundy transition-all duration-500 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
       </div>
 
-      {/* Accessible Skip */}
       <button
         type="button"
         onClick={dismiss}
-        className="absolute bottom-8 right-8 z-20 rounded-full border border-hairline bg-white/80 px-4 py-2 text-xs font-medium uppercase tracking-widest text-muted transition-colors hover:border-gold hover:text-charcoal"
+        className="absolute bottom-8 right-8 z-20 rounded-full border border-taupe bg-white/80 px-4 py-2 text-xs font-medium uppercase tracking-widest text-charcoal transition-colors hover:border-burgundy hover:bg-burgundy hover:text-ivory"
       >
         Skip Intro &rarr;
       </button>
