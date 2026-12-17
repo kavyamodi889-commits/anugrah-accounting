@@ -183,7 +183,8 @@ router.post('/resend-otp', authLimiter, validateBody(resendOtpSchema), async (re
     const { email, purpose } = req.body;
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user) {
-      throw new AppError('No account found with this email address.', 404);
+      res.json({ message: 'If an account exists for this email, a new verification code has been sent.' });
+      return;
     }
 
     const otpPurpose =
@@ -295,7 +296,8 @@ router.post('/forgot-password', authLimiter, validateBody(forgotSchema), async (
     const { email } = req.body;
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user) {
-      throw new AppError('No account found with this email address.', 404);
+      res.json({ message: 'If an account exists for this email, a password reset OTP has been sent.' });
+      return;
     }
 
     const { otp, expiresInMinutes } = await issueOtp({

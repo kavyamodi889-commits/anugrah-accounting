@@ -38,8 +38,13 @@ export function errorHandler(
     return;
   }
 
-  if (err instanceof Prisma.PrismaClientInitializationError) {
-    console.error('Prisma initialization error:', err.message);
+  if (
+    err instanceof Prisma.PrismaClientInitializationError ||
+    (err instanceof Error &&
+      (err.name === 'PrismaClientInitializationError' ||
+        (err as { errorCode?: string }).errorCode === 'P1000'))
+  ) {
+    console.error('Prisma initialization error:', (err as Error).message);
     res.status(503).json({
       error: 'Database connection failed. Please check DATABASE_URL in server/.env and ensure PostgreSQL is running.',
       code: 'DB_CONNECTION_FAILED',

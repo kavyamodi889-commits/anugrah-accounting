@@ -15,7 +15,7 @@ describe('OTP Security Utilities', () => {
   });
 });
 
-describe('API Health, Docs & Security Guards', () => {
+describe('API Health, Docs, Validation & Auth Guards', () => {
   it('GET /api/health returns 200 OK', async () => {
     const res = await request(app).get('/api/health');
     expect(res.status).toBe(200);
@@ -30,7 +30,7 @@ describe('API Health, Docs & Security Guards', () => {
     expect(res.body.paths).toBeDefined();
   });
 
-  it('rejects invalid registration payload with 400 Zod validation error', async () => {
+  it('rejects invalid registration payload (missing terms, short password, bad email)', async () => {
     const res = await request(app).post('/api/auth/register').send({
       name: 'A',
       email: 'not-an-email',
@@ -41,13 +41,36 @@ describe('API Health, Docs & Security Guards', () => {
     expect(res.body.error).toBe('Validation failed');
   });
 
-  it('blocks unauthenticated access to protected routes with 401', async () => {
+  it('rejects incomplete or empty OTP payloads on /api/auth/verify-email', async () => {
+    const res = await request(app).post('/api/auth/verify-email').send({
+      email: 'user@example.com',
+      otp: '123',
+    });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('Validation failed');
+  });
+
+  it('rejects invalid contact form payloads with 400', async () => {
+    const res = await request(app).post('/api/public/contact').send({
+      name: 'X',
+      email: 'bad',
+      message: 'hi',
+    });
+    expect(res.status).toBe(400);
+  });
+
+  it('blocks unauthenticated access to all protected client & admin routes with 401', async () => {
     const endpoints = [
       '/api/auth/me',
       '/api/enquiries',
       '/api/documents',
+      '/api/consultations',
+      '/api/notifications',
       '/api/user/dashboard',
       '/api/admin/dashboard',
+      '/api/admin/customers',
+      '/api/admin/audit-logs',
+      '/api/admin/email-logs',
     ];
     for (const ep of endpoints) {
       const res = await request(app).get(ep);
