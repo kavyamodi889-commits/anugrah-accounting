@@ -20,8 +20,10 @@ export function Card({
 }: CardProps) {
   return (
     <div
-      className={`rounded-2xl border border-hairline p-6 md:p-8 luxury-shadow ${
-        hoverable ? 'luxury-shadow-hover' : ''
+      className={`rounded-3xl ring-1 ring-inset ring-hairline p-7 md:p-9 ${
+        hoverable
+          ? 'transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:ring-gold/50 hover:shadow-[0_18px_40px_-14px_rgba(41,37,45,0.09)]'
+          : 'shadow-[0_4px_20px_-6px_rgba(41,37,45,0.04)]'
       } ${TONE_CLASSES[tone]} ${className}`}
       {...props}
     >
