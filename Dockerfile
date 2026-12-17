@@ -23,4 +23,4 @@ COPY --from=client-build /app/client/dist ./client/dist
 
 ENV NODE_ENV=production
 EXPOSE 5000
-CMD ["sh", "-c", "cd /app/server && npx prisma db push --skip-generate && npx prisma db seed || true && node dist/server.js"]
+CMD ["sh", "-c", "cd /app/server && export DATABASE_URL=\"$(node -e \"const raw=process.env.DATABASE_URL; if(raw){const u=new URL(raw); if(!u.searchParams.has('schema')) u.searchParams.set('schema','anugrah_accounting'); console.log(u.toString());}\")\" && npx prisma db push --skip-generate && npx prisma db seed || true && node dist/server.js"]
