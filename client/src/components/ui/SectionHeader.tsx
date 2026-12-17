@@ -15,23 +15,20 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   const alignCls = align === 'center' ? 'text-center mx-auto' : 'text-left';
   return (
-    <div className={`max-w-2xl mb-12 md:mb-16 ${alignCls}`}>
+    <div className={`max-w-2xl mb-12 md:mb-14 ${alignCls}`}>
       {eyebrow && (
-        <span className="font-editorial text-sm md:text-base italic tracking-widest uppercase text-gold-dark block mb-2">
+        <span className="font-editorial text-base italic text-gold-dark block mb-2">
           {eyebrow}
         </span>
       )}
-      <h2 className="font-serif text-3xl md:text-4xl lg:text-[2.75rem] font-semibold text-charcoal leading-tight">
+      <h2 className="font-serif text-3xl md:text-4xl lg:text-[2.65rem] font-semibold text-charcoal leading-[1.15]">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-base text-muted leading-relaxed">{subtitle}</p>
+        <p className="mt-4 text-base text-muted leading-relaxed max-w-[65ch] mx-auto">
+          {subtitle}
+        </p>
       )}
-      <div
-        className={`mt-5 h-px w-16 bg-gold/70 ${
-          align === 'center' ? 'mx-auto' : ''
-        }`}
-      />
     </div>
   );
 }
