@@ -18,9 +18,8 @@ RUN npm --prefix server run prisma:generate
 
 COPY server/ ./server/
 RUN npm --prefix server run build
-RUN npm --prefix server prune --omit=dev
 
 COPY --from=client-build /app/client/dist ./client/dist
 
 EXPOSE 5000
-CMD ["sh", "-c", "npx --prefix server prisma migrate deploy && node server/dist/server.js"]
+CMD ["sh", "-c", "npx --prefix server prisma db push --skip-generate && npx --prefix server prisma db seed || true && node server/dist/server.js"]
